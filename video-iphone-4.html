@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMUNP · Video 4 · Renovar cada semana</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #0a0a0b; --ink: #f5f5f2; --muted: #9a9a95; --amber: #f5a524; --ios-blue: #0a84ff; --ease: cubic-bezier(0.23, 1, 0.32, 1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 18px 14px 40px; }
+  .top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .top h1 { margin: 0; font-size: 1.25rem; }
+  .sim-flag { font-size: 0.78rem; color: #1a1003; background: var(--amber); padding: 3px 10px; border-radius: 99px; font-weight: 700; }
+
+  /* Escenario */
+  .stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 26px; align-items: center; padding: 22px; border-radius: 22px; background: radial-gradient(80% 90% at 30% 20%, #1b1b20, #0d0d10); border: 1px solid #ffffff14; min-height: 560px; }
+  .dev { transition: opacity 300ms ease, transform 300ms var(--ease), filter 300ms ease; position: relative; }
+  .dev.dim { opacity: 0.32; filter: saturate(0.4); transform: scale(0.97); }
+
+  /* PC */
+  .monitor { background: #1a1a1d; border-radius: 14px; padding: 10px; box-shadow: 0 30px 60px -20px #000; }
+  .screen-pc { position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: #1f3b5a linear-gradient(135deg, #20476e, #0f2238); font-size: 12px; }
+  .stand { width: 22%; height: 26px; margin: 0 auto; background: linear-gradient(#2a2a2e, #1a1a1d); clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+  .taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: #202024ee; display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .taskbar i { width: 16px; height: 16px; border-radius: 4px; background: #4a90e2; opacity: 0.8; }
+  .taskbar i:first-child { background: #fff; opacity: 0.85; }
+  .win { position: absolute; inset: 14px 18px 42px; border-radius: 8px; overflow: hidden; background: #fff; color: #222; display: flex; flex-direction: column; box-shadow: 0 10px 30px #0008; }
+  .win-bar { height: 28px; flex: none; display: flex; align-items: center; padding: 0 10px; gap: 8px; background: #f1f1f1; color: #333; font-size: 11px; }
+  .win-bar .sp { flex: 1; }
+  .win-bar b { font-weight: 400; letter-spacing: 6px; color: #555; }
+  .addr { flex: 1; background: #fff; border: 1px solid #ddd; border-radius: 99px; padding: 3px 12px; color: #444; }
+  .win-body { flex: 1; position: relative; overflow: hidden; }
+  .dl-bubble { position: absolute; right: 12px; top: 8px; width: 250px; background: #fff; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 6px 18px #0003; padding: 10px 12px; font-size: 11px; }
+  .dl-bubble strong { display: block; font-size: 12px; }
+  .dl-bubble .bar { height: 4px; border-radius: 4px; background: #e5e5e5; margin-top: 6px; overflow: hidden; }
+  .dl-bubble .bar i { display: block; height: 100%; width: 100%; background: #1a73e8; transform-origin: left; animation: fill 1.6s var(--ease) both; }
+  .dl-bubble .open { margin-top: 8px; color: #1a73e8; font-weight: 600; display: inline-block; }
+  @keyframes fill { from { transform: scaleX(0); } }
+  .page { padding: 26px 30px; }
+  .page h2 { margin: 0 0 6px; font-size: 20px; }
+  .page p { margin: 0 0 12px; color: #555; }
+  .page .btn-blue { display: inline-block; background: #0071e3; color: #fff; padding: 7px 16px; border-radius: 99px; }
+
+  /* iloader (colores y textos de su código fuente) */
+  .il { position: absolute; inset: 0; background: #0b0b0d; color: #f2f2f7; display: flex; flex-direction: column; font-size: 11px; }
+  .il-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0f0f11; border-bottom: 1px solid #ffffff14; }
+  .il-logo { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #0a84ff, #5e5ce6); }
+  .il-head h3 { margin: 0; font-size: 14px; }
+  .il-head small { color: #8e8e93; display: block; font-size: 10px; }
+  .pill { background: #ffffff14; border-radius: 99px; padding: 2px 8px; color: #c7c7cc; font-size: 10px; }
+  .il-head .sp { flex: 1; }
+  .tb { background: #2c2c2e; border-radius: 9px; padding: 4px 9px; font-size: 10px; }
+  .il-body { flex: 1; display: grid; grid-template-columns: 36% 1fr; gap: 12px; padding: 12px; overflow: hidden; }
+  .lbl { text-transform: uppercase; letter-spacing: 0.06em; color: #8e8e93; font-size: 9px; margin: 0 0 5px; display: flex; justify-content: space-between; text-transform: uppercase; }
+  .lbl span { text-transform: none; letter-spacing: 0; }
+  .panel { background: #1c1c1e; border: 1px solid #ffffff14; border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+  .panel h4 { margin: 0 0 7px; font-size: 13px; }
+  .in { background: #2c2c2e; border-radius: 9px; padding: 6px 8px; margin-bottom: 6px; color: #8e8e93; min-height: 25px; }
+  .in.filled { color: #f2f2f7; }
+  .chk { display: flex; gap: 6px; align-items: center; color: #c7c7cc; margin-bottom: 7px; }
+  .chk i { width: 11px; height: 11px; border-radius: 3px; border: 1px solid #8e8e93; }
+  .ib { display: inline-block; background: #2c2c2e; border: 1px solid transparent; border-radius: 9px; padding: 6px 10px; margin: 0 4px 5px 0; }
+  .ib.pri { background: #0a84ff; color: #fff; }
+  .list .ib { display: flex; justify-content: space-between; margin: 0 0 5px; background: #1c1c1e; }
+  .list .ib span { color: #8e8e93; }
+  .devcard { display: flex; justify-content: space-between; align-items: center; background: #2c2c2e; border: 1px solid transparent; border-radius: 10px; padding: 7px 9px; margin-bottom: 6px; }
+  .devcard.active { border-color: #0a84ff; }
+  .devcard small { display: block; color: #8e8e93; }
+  .sel-pill { background: #0a84ff; color: #fff; border-radius: 99px; padding: 1px 8px; font-size: 9px; }
+  .ok-card { background: #30d15826; border: 1px solid #30d15866; border-radius: 10px; padding: 7px 9px; margin-bottom: 6px; }
+  .ok-card small { display: block; color: #8e8e93; }
+  .modal-back { position: absolute; inset: 0; background: #0009; display: grid; place-items: center; animation: fadeIn 200ms ease both; }
+  .modal { width: 62%; background: #1c1c1e; border: 1px solid #ffffff1f; border-radius: 16px; padding: 14px 16px; animation: popIn 250ms var(--ease) both; }
+  .modal h4 { margin: 0 0 4px; font-size: 14px; }
+  .modal p { margin: 0 0 9px; color: #c7c7cc; }
+  .spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #ffffff33; border-top-color: #0a84ff; animation: rot 0.9s linear infinite; margin-bottom: 6px; }
+  .step { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
+  .st { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #48484a; flex: none; }
+  .st.run { border-color: #ffffff33; border-top-color: #0a84ff; animation: rot 0.9s linear infinite; }
+  .st.done { border: 0; background: #30d158; position: relative; }
+  .st.done::after { content: ""; position: absolute; left: 4px; top: 2px; width: 3px; height: 6px; border: solid #0b0b0d; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .toast { position: absolute; right: 12px; bottom: 12px; background: #2c2c2e; border: 1px solid #30d15866; border-radius: 10px; padding: 7px 11px; animation: popIn 250ms var(--ease) both; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  @keyframes fadeIn { from { opacity: 0; } }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.96); } }
+
+  /* iPhone */
+  .phone { width: 262px; margin: 0 auto; padding: 9px; border-radius: 44px; background: #2b2b30; box-shadow: 0 30px 60px -20px #000, inset 0 0 0 2px #45454c; }
+  .screen-ph { position: relative; height: 548px; border-radius: 36px; overflow: hidden; background: #000; color: #fff; font-family: -apple-system, "SF Pro Text", "Segoe UI", sans-serif; font-size: 12px; }
+  .island { position: absolute; top: 9px; left: 50%; width: 80px; height: 22px; margin-left: -40px; background: #000; border-radius: 20px; z-index: 5; }
+  .sbar { display: flex; justify-content: space-between; padding: 13px 22px 0; font-weight: 600; font-size: 12px; height: 38px; }
+  .ph-body { position: absolute; inset: 40px 0 0; padding: 8px 14px; }
+  .light { background: #f2f2f7; color: #000; }
+  .search { background: #e3e3e8; border-radius: 10px; padding: 7px 10px; color: #000; margin: 6px 0 12px; }
+  .app-row { display: flex; align-items: center; gap: 10px; }
+  .app-ico { width: 46px; height: 46px; border-radius: 11px; flex: none; }
+  .ico-vpn { background: linear-gradient(135deg, #2f80ff, #0a3fa8); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 13px; }
+  .get { background: #e3e3e8; color: #0a84ff; font-weight: 700; border-radius: 99px; padding: 4px 14px; }
+  .vpn-title { font-size: 25px; font-weight: 800; margin: 26px 0 12px; }
+  .gear { position: absolute; right: 14px; top: 2px; width: 30px; height: 30px; border-radius: 50%; background: #1c1c1e; display: grid; place-items: center; color: #bbb; }
+  .card { background: #1c1c1e; border: 1px solid #ffffff12; border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+  .card h5 { margin: 0 0 8px; font-size: 13px; }
+  .stat { display: flex; align-items: center; gap: 14px; padding-bottom: 9px; border-bottom: 1px solid #ffffff12; }
+  .globe { width: 52px; height: 52px; border-radius: 50%; background: #2c2c2e; border: 3px solid #3a3a3c; display: grid; place-items: center; color: #888; font-size: 18px; }
+  .globe.on { border-color: #30d158; color: #30d158; }
+  .stat b { font-size: 16px; font-weight: 600; }
+  .hint { color: #8e8e93; font-size: 10.5px; padding-top: 7px; }
+  .conn-btn { background: #0a84ff; color: #fff; text-align: center; font-weight: 600; font-size: 14px; border-radius: 99px; padding: 10px; margin: 10px 0; }
+  .conn-btn.off { background: #3a3a3c; }
+  .row2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .row2 small { display: block; color: #8e8e93; font-size: 10px; }
+  .tog { width: 38px; height: 22px; border-radius: 99px; background: #0a84ff; position: relative; flex: none; }
+  .tog::after { content: ""; position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .alert-back { position: absolute; inset: 0; background: #0007; display: grid; place-items: center; animation: fadeIn 200ms ease both; z-index: 6; }
+  .alert { width: 84%; background: #2a2a2dee; border-radius: 22px; padding: 16px 14px 12px; text-align: center; animation: popIn 250ms var(--ease) both; }
+  .alert.lt { background: #f6f6f8f2; color: #000; }
+  .alert h6 { margin: 0 0 5px; font-size: 13.5px; }
+  .alert p { margin: 0 0 12px; font-size: 11px; opacity: 0.85; }
+  .alert .btns { display: flex; gap: 8px; }
+  .alert .btns span { flex: 1; padding: 8px 4px; border-radius: 99px; background: #ffffff1f; font-weight: 600; font-size: 12px; }
+  .alert.lt .btns span { background: #e3e3e8; }
+  .alert .btns .b { color: #fff; background: #0a84ff; }
+  .alert.lt .btns .b { color: #fff; background: #0a84ff; }
+  .pass { text-align: center; padding-top: 50px; }
+  .pass .dots { display: flex; justify-content: center; gap: 12px; margin: 14px 0 26px; }
+  .pass .dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #fff; }
+  .pass .dots i.f { background: #fff; }
+  .keys { display: grid; grid-template-columns: repeat(3, 56px); gap: 12px 18px; justify-content: center; }
+  .keys span { width: 56px; height: 56px; border-radius: 50%; background: #ffffff26; display: grid; place-items: center; font-size: 22px; }
+  .home { position: absolute; inset: 0; background: linear-gradient(160deg, #3a4a8a, #a65a8a 60%, #e08a5a); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; padding: 58px 14px 0; text-align: center; font-size: 9.5px; }
+  .grid .ic { width: 46px; height: 46px; border-radius: 12px; margin: 0 auto 4px; background: #ffffff55; }
+  .ic.ss { background: linear-gradient(135deg, #8b5cf6, #3b0a8a); animation: popIn 400ms var(--ease) both; }
+  .ic.vp { background: linear-gradient(135deg, #2f80ff, #0a3fa8); }
+  .ic.as { background: linear-gradient(135deg, #1aa7ff, #1463f5); }
+  .note-ph { position: absolute; left: 10px; right: 10px; top: 46px; background: #f6f6f8ee; color: #000; border-radius: 18px; padding: 10px 12px; font-size: 11px; animation: popIn 300ms var(--ease) both; z-index: 7; }
+  .note-ph b { display: block; }
+  .big-code { font-size: 26px; letter-spacing: 6px; font-weight: 700; margin: 4px 0 10px; }
+  .cable { position: absolute; left: calc(100% - 300px); right: 128px; bottom: 66px; height: 5px; background: #ddd; border-radius: 5px; opacity: 0; transition: opacity 300ms ease; }
+  .stage.cabled .cable { opacity: 1; }
+
+
+  /* Video 2: la hora queda encima de las pantallas completas */
+  .sbar { position: relative; z-index: 4; }
+
+  /* Video 2: solo iPhone, sin PC */
+  #dev-pc, .cable { display: none; }
+  .stage { grid-template-columns: 1fr; }
+  .phone-hint { display: none; }
+
+  /* Configuración de iOS */
+  .set { position: absolute; inset: 0; background: #f2f2f7; color: #000; padding-top: 44px; }
+  .set .back { color: #0a84ff; padding: 2px 12px; font-size: 12px; height: 18px; }
+  .set h3 { margin: 2px 14px 8px; font-size: 23px; font-weight: 800; }
+  .set h4 { margin: 4px 14px 8px; font-size: 14px; text-align: center; font-weight: 600; }
+  .sec { color: #6d6d72; font-size: 9.5px; text-transform: uppercase; margin: 10px 26px 4px; }
+  .grp { background: #fff; margin: 0 12px; border-radius: 12px; overflow: hidden; }
+  .rw { display: flex; align-items: center; gap: 8px; padding: 8px 11px; font-size: 11.5px; border-bottom: 1px solid #e5e5ea; }
+  .rw:last-child { border-bottom: 0; }
+  .rw .ic2 { width: 20px; height: 20px; border-radius: 5px; flex: none; }
+  .rw .v { margin-left: auto; color: #8e8e93; }
+  .rw .ch { margin-left: auto; }
+  .rw .v + .ch { margin-left: 0; }
+  .rw .ch::after { content: "›"; color: #c4c4c6; margin-left: 6px; font-size: 14px; }
+  .rw.lnk { color: #0a84ff; justify-content: center; }
+  .foot { color: #6d6d72; font-size: 9.5px; margin: 5px 26px 0; line-height: 1.35; }
+  .sw { width: 38px; height: 22px; border-radius: 99px; background: #e5e5ea; position: relative; margin-left: auto; flex: none; transition: background 200ms ease; }
+  .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: transform 200ms var(--ease); }
+  .sw.on { background: #34c759; }
+  .sw.on::after { transform: translateX(16px); }
+  .boot { position: absolute; inset: 0; background: #000; display: grid; place-items: center; color: #fff; font-size: 40px; }
+  .boot div { width: 70px; height: 4px; background: #333; border-radius: 4px; margin-top: 70px; overflow: hidden; position: absolute; top: 55%; }
+  .boot div i { display: block; height: 100%; background: #fff; animation: fill 3s linear both; transform-origin: left; }
+
+  /* SideStore (textos de su código, versión 0.7.0) */
+  .sst { position: absolute; inset: 0; background: #000; color: #fff; padding: 52px 18px 0; }
+  .sst h3 { margin: 18px 0 4px; font-size: 24px; font-weight: 800; }
+  .sst p { margin: 0 0 18px; color: #aaa; }
+  .sst .fl { font-size: 9.5px; color: #8e8e93; letter-spacing: 0.06em; margin: 10px 0 4px; }
+  .sst .fd { background: #1c1c1e; border-radius: 10px; padding: 9px 10px; color: #8e8e93; }
+  .sst .fd.filled { color: #fff; }
+  .sst .sbtn { margin-top: 18px; background: #7d4df3; border-radius: 12px; padding: 11px; text-align: center; font-weight: 700; font-size: 13px; }
+  .sst .why { text-align: center; color: #9b7bff; margin-top: 12px; font-size: 11px; }
+  .how { display: grid; gap: 11px; margin-top: 8px; }
+  .how div b { display: block; font-size: 12.5px; }
+  .how div span { color: #aaa; font-size: 10.5px; }
+  .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; display: grid; grid-template-columns: repeat(4, 1fr); background: #111; border-top: 1px solid #222; font-size: 9px; text-align: center; padding-top: 8px; color: #8e8e93; }
+  .tabs span::before { content: ""; display: block; width: 18px; height: 18px; border-radius: 5px; margin: 0 auto 3px; background: #444; }
+  .tabs .on { color: #9b7bff; }
+  .tabs .on::before { background: #7d4df3; }
+  .myapps-h { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 8px; }
+  .myapps-h b { font-size: 16px; }
+  .chipb { background: #7d4df333; color: #b49bff; border-radius: 99px; padding: 4px 10px; font-weight: 700; font-size: 10px; }
+  .apprw { display: flex; align-items: center; gap: 10px; background: #1c1c1e; border-radius: 14px; padding: 10px; }
+  .apprw .ico3 { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #8b5cf6, #3b0a8a); flex: none; }
+  .apprw .exp { margin-left: auto; text-align: center; font-size: 8.5px; color: #8e8e93; }
+  .apprw .days { display: block; margin-top: 2px; background: #7d4df3; color: #fff; border-radius: 99px; padding: 4px 9px; font-weight: 800; font-size: 10px; }
+
+  .notif { position: absolute; left: 10px; right: 10px; top: 46px; background: #f2f2f7e8; color: #000; border-radius: 16px; padding: 9px 11px; display: flex; gap: 8px; align-items: center; font-size: 10.5px; animation: notifIn 400ms var(--ease) both 600ms; z-index: 3; }
+  .notif i { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #8b5cf6, #3b0a8a); flex: none; }
+  .notif small { margin-left: auto; color: #6d6d72; }
+  @keyframes notifIn { from { opacity: 0; transform: translateY(-14px) scale(0.97); } }
+  @media (prefers-reduced-motion: reduce) { .notif { animation: none; } }
+
+
+  /* Video 3: Safari, Archivos y selector */
+  .saf { position: absolute; inset: 0; background: #fff; color: #111; padding-top: 44px; }
+  .saf .pg { padding: 10px 14px; }
+  .saf .logo { font-weight: 900; font-size: 18px; letter-spacing: 0.04em; }
+  .saf .pills { display: flex; gap: 5px; margin: 12px 0 10px; flex-wrap: wrap; }
+  .saf .pills span { border: 1px solid #ddd; border-radius: 99px; padding: 4px 9px; font-size: 9.5px; }
+  .saf .pills .on { background: #111; color: #fff; border-color: #111; }
+  .saf .dlb { display: block; text-align: center; background: #f5a524; color: #111; font-weight: 800; border-radius: 99px; padding: 10px; margin-top: 10px; }
+  .saf .addr { position: absolute; left: 10px; right: 10px; bottom: 30px; background: #f2f2f7; border-radius: 12px; padding: 8px; text-align: center; font-size: 10.5px; color: #333; box-shadow: 0 2px 10px #0002; }
+  .files { position: absolute; inset: 0; background: #fff; color: #000; padding-top: 44px; }
+  .files .back { color: #0a84ff; padding: 2px 12px; font-size: 12px; height: 18px; }
+  .files h3 { margin: 2px 14px 12px; font-size: 23px; font-weight: 800; }
+  .files .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 14px; font-size: 9.5px; text-align: center; }
+  .files .doc { width: 46px; height: 56px; margin: 0 auto 4px; border-radius: 6px; background: #e9e9ef; border: 1px solid #d5d5db; display: grid; place-items: end center; padding-bottom: 6px; font-weight: 800; font-size: 8px; color: #6d6d72; }
+  .files .doc.ipa { background: #efe9ff; border-color: #cbb8ff; color: #5b2fd6; }
+  .files small { color: #8e8e93; }
+  .files .ftabs { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; display: flex; justify-content: space-around; padding-top: 8px; background: #f9f9f9; border-top: 1px solid #e5e5ea; font-size: 9px; color: #8e8e93; }
+  .files .ftabs .on { color: #0a84ff; }
+  .files .cancel { position: absolute; right: 12px; top: 46px; color: #0a84ff; font-size: 12px; }
+  .navplus { position: absolute; left: 16px; top: 46px; color: #9b7bff; font-size: 24px; line-height: 1; font-weight: 300; }
+  .spin { position: absolute; left: 16px; top: 50px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #9b7bff55; border-top-color: #9b7bff; animation: rot 800ms linear infinite; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  .navprog { position: absolute; left: 0; right: 0; top: 76px; height: 3px; background: #222; }
+  .navprog i { display: block; height: 100%; background: #9b7bff; transform-origin: left; animation: grow 4s linear both; }
+  @keyframes grow { from { transform: scaleX(0.05); } to { transform: scaleX(0.9); } }
+  .apprw + .apprw { margin-top: 8px; }
+  .apprw .ico3.am { background: linear-gradient(135deg, #f5a524, #b8501c); }
+  .ic.am { background: linear-gradient(135deg, #f5a524, #b8501c); animation: popIn 400ms var(--ease) both; }
+  .tips { text-align: left; margin: 12px auto 0; max-width: 460px; }
+  .tips li { margin: 6px 0; }
+  @media (prefers-reduced-motion: reduce) { .spin, .navprog i { animation: none; } .navprog i { transform: scaleX(0.6); } }
+
+
+  /* Video 4: renovar */
+  .chipb .spin2 { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #b49bff55; border-top-color: #b49bff; animation: rot 800ms linear infinite; vertical-align: -1px; margin: 0 16px; }
+  .apprw .days.fresh { animation: popIn 400ms var(--ease) both; }
+  @media (prefers-reduced-motion: reduce) { .chipb .spin2 { animation: none; } }
+
+  /* Toques */
+  .tap { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; border: 3px solid var(--amber); background: #f5a52433; pointer-events: none; z-index: 20; opacity: 0; }
+  .tap.show { animation: tap 1.3s var(--ease) both; }
+  @keyframes tap { 0% { opacity: 0; transform: scale(1.6); } 30% { opacity: 1; transform: scale(1); } 55% { transform: scale(0.82); } 100% { opacity: 1; transform: scale(1); } }
+  .typing::after { content: "|"; animation: blink 0.8s steps(1) infinite; color: #0a84ff; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Tarjetas intro / final */
+  .card-full { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 30px; background: radial-gradient(70% 70% at 50% 30%, #2a1f0c, #0d0d10); border-radius: 22px; z-index: 15; }
+  .card-full h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 2.1rem); }
+  .card-full ul { text-align: left; margin: 12px auto 0; padding-left: 20px; color: #ddd; max-width: 460px; }
+  .card-full li { margin: 4px 0; }
+  .card-full .k { color: var(--amber); font-weight: 700; letter-spacing: 0.08em; font-size: 0.8rem; }
+
+  /* Subtítulo y controles */
+  .caption { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; background: #141416; border: 1px solid #ffffff14; border-radius: 16px; padding: 14px 16px; min-height: 84px; }
+  .num { background: var(--amber); color: #1a1003; font-weight: 800; border-radius: 10px; padding: 4px 10px; white-space: nowrap; }
+  .caption strong { display: block; font-size: 1.05rem; }
+  .caption span { color: #c9c9c4; }
+  .caption em { display: block; margin-top: 4px; color: var(--amber); font-style: normal; font-size: 0.86rem; }
+  .link { display: flex; align-items: center; gap: 8px; margin-top: 10px; background: #0b0b0d; border: 1px solid #f5a52455; border-radius: 12px; padding: 6px 6px 6px 12px; }
+  .link code { flex: 1; min-width: 0; overflow-wrap: anywhere; user-select: all; color: #fff; font: 0.86rem/1.35 Consolas, monospace; }
+  .link button { flex: none; font: inherit; font-size: 0.85rem; font-weight: 700; color: #1a1003; background: var(--amber); border: 0; border-radius: 9px; padding: 7px 12px; cursor: pointer; }
+  .link button:active { transform: scale(0.97); }
+  .links-all { margin-top: 14px; display: grid; gap: 6px; text-align: left; max-width: 560px; }
+  .links-all small { color: #bbb; }
+  .ctrl { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .ctrl button { font: inherit; color: var(--ink); background: #1c1c20; border: 1px solid #ffffff22; border-radius: 99px; padding: 8px 16px; cursor: pointer; }
+  .ctrl button:active { transform: scale(0.97); }
+  .ctrl .play { background: var(--amber); color: #1a1003; border-color: var(--amber); font-weight: 700; }
+  .prog { flex: 1; min-width: 160px; display: flex; gap: 3px; }
+  .prog i { flex: 1; height: 6px; border-radius: 6px; background: #ffffff22; cursor: pointer; }
+  .prog i.done { background: #f5a52488; }
+  .prog i.now { background: var(--amber); }
+  .count { color: var(--muted); font-size: 0.85rem; min-width: 52px; text-align: right; }
+
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; min-height: 0; padding: 12px; gap: 14px; }
+    .dev.dim { display: none; }
+    .cable { display: none; }
+    .screen-pc { font-size: 9px; }
+  }
+
+  /* Dentro de la web (marco): más compacto, para ver el video y los botones a la vez */
+  .embed .wrap { padding: 2px 0 6px; }
+  .embed h1 { display: none; }
+  .embed .top { margin-bottom: 8px; }
+  .embed .stage { min-height: 500px; }
+  .embed .phone { transform: scale(0.86); transform-origin: top center; margin-bottom: -79px; }
+  .embed .caption { margin-top: 10px; padding: 10px 14px; min-height: 0; }
+  .embed .ctrl { margin-top: 10px; }
+  @media (max-width: 820px) {
+    .embed .stage { min-height: 430px; padding: 10px; align-content: center; }
+    .embed .phone { transform: scale(0.64); margin-bottom: -204px; }
+    /* Escenas con PC y iPhone a la vez: la PC arriba y el iPhone pequeño debajo */
+    .embed .stage:not(:has(.dev.dim)) { gap: 8px; }
+    .embed .stage:not(:has(.dev.dim)) .phone { transform: scale(0.3); margin-bottom: -396px; }
+    .embed .link code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* Botones justo debajo del video, para no tener que bajar a buscarlos */
+    .embed .wrap { display: flex; flex-direction: column; }
+    .embed .ctrl { order: 3; margin-top: 8px; }
+    .embed .caption { order: 4; margin-top: 8px; }
+    .embed .card-full { padding: 16px 14px; font-size: 0.86rem; overflow-y: auto; align-content: safe center; justify-content: stretch; grid-template-columns: minmax(0, 1fr); }
+    .embed .card-full h2 { font-size: 1.3rem; }
+    .embed .card-full .link code { font-size: 0.72rem; }
+    .embed .caption { gap: 10px; padding: 9px 12px; }
+    .embed .caption strong { font-size: 0.97rem; }
+    .embed .caption span { font-size: 0.9rem; }
+    .embed .ctrl { gap: 8px; }
+    .embed .ctrl button { padding: 7px 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition: none !important; } }
+</style>
+<script>try { if (window.self !== window.top) document.documentElement.classList.add('embed'); } catch (e) { document.documentElement.classList.add('embed'); }</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Video 4 de 4 · Renovar cada semana</h1>
+    <span class="sim-flag">Simulación · tu pantalla puede verse un poco distinta</span>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="dev" id="dev-pc">
+      <div class="monitor"><div class="screen-pc" id="pc"></div></div>
+      <div class="stand"></div>
+    </div>
+    <div class="dev" id="dev-ph">
+      <div class="phone"><div class="screen-ph" id="ph"></div></div>
+    </div>
+    <div class="cable" aria-hidden="true"></div>
+    <div class="tap" id="tap"></div>
+    <div id="full"></div>
+  </div>
+
+  <div class="caption" aria-live="polite">
+    <div class="num" id="num">1</div>
+    <div style="min-width:0"><strong id="cap-t"></strong><span id="cap-s"></span><em id="cap-n"></em><div id="cap-link"></div></div>
+  </div>
+
+  <div class="ctrl">
+    <button type="button" id="prev">◀ Anterior</button>
+    <button type="button" class="play" id="play">⏸ Pausa</button>
+    <button type="button" id="next">Siguiente ▶</button>
+    <div class="prog" id="prog"></div>
+    <span class="count" id="count"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const EMAIL = 'ana.ejemplo@icloud.com';
+  const DEV = 'iPhone de Ana';
+  const IOS = '27.2.1';
+  const time = '10:41';
+  const LINKS = { ipa: 'https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.ipa', vpn: 'https://apps.apple.com/app/localdevvpn/id6755608044', itunes: 'https://www.apple.com/itunes/download/win64', iloader: 'https://github.com/nab138/iloader/releases/latest/download/iloader-windows-x64.msi' };
+
+  /* ---------- Piezas de pantalla ---------- */
+  const sbar = (dark) => `<div class="island"></div><div class="sbar" style="color:${dark ? '#fff' : '#000'}"><span>${time}</span><span>▮▮▮ ◠ ▭</span></div>`;
+  const phone = (body, { light = false, extra = '' } = {}) =>
+    `${sbar(!light)}<div class="ph-body ${light ? 'light' : ''}" style="${light ? 'top:0;padding-top:48px' : ''}">${body}</div>${extra}`;
+
+  const appStore = (got) => phone(`
+    <div style="font-size:24px;font-weight:800;margin:6px 0 0">Buscar</div>
+    <div class="search">🔍 LocalDevVPN</div>
+    <div class="app-row">
+      <div class="app-ico ico-vpn">VPN</div>
+      <div style="flex:1"><b>LocalDevVPN</b></div>
+      <span class="get" data-tap="get">${got ? 'Abrir' : 'Obtener'}</span>
+    </div>`, { light: true });
+
+  const vpn = (on, { alert = '' } = {}) => phone(`
+    <div class="gear">⚙</div>
+    <div class="vpn-title">LocalDevVPN</div>
+    <div class="card">
+      <h5>Estado actual</h5>
+      <div class="stat"><div class="globe ${on ? 'on' : ''}">${on ? '◉' : '⊘'}</div><b>${on ? 'Conectado' : 'Desconectado'}</b></div>
+      <div class="hint">ⓘ ${on ? 'Túnel local activo' : 'Toca conectar para crear el túnel'}</div>
+    </div>
+    <div class="card">
+      <h5 style="margin:0">Conexión</h5>
+      <small style="color:#8e8e93">Inicia o detén el túnel local seguro.</small>
+      <div class="conn-btn ${on ? 'off' : ''}" data-tap="connect">${on ? 'Desconectar' : 'Conectar'}</div>
+      <div class="row2"><div>Conexión automática al iniciar<small>Recupera tu último estado automáticamente.</small></div><div class="tog"></div></div>
+    </div>`, { extra: alert });
+
+  const iosAlert = (title, text, left, right, tapRight = true, light = false) =>
+    `<div class="alert-back"><div class="alert ${light ? 'lt' : ''}"><h6>${title}</h6><p>${text}</p>
+      <div class="btns"><span ${tapRight ? '' : 'data-tap="alert"'}>${left}</span><span class="b" ${tapRight ? 'data-tap="alert"' : ''}>${right}</span></div></div></div>`;
+
+  const passcode = (n) => phone(`<div class="pass"><div style="font-size:15px">Ingresa el código del iPhone</div>
+    <div class="dots">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i < n ? 'f' : ''}"></i>`).join('')}</div>
+    <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<span ${k === 5 ? 'data-tap="key"' : ''}>${k}</span>`).join('')}<span style="background:none"></span><span>0</span></div></div>`);
+
+  const homeScreen = (withSS) => `${sbar(true)}<div class="home"><div class="grid">
+      <div><div class="ic"></div>Fotos</div><div><div class="ic"></div>Cámara</div><div><div class="ic as"></div>App Store</div><div><div class="ic"></div>Configuración</div>
+      <div><div class="ic"></div>Safari</div><div><div class="ic vp"></div>LocalDevVPN</div>${withSS ? '<div data-tap="ssicon"><div class="ic ss"></div>SideStore</div>' : ''}
+    </div></div>`;
+
+  const lockedPhone = (msg) => `${sbar(true)}<div class="home" style="background:linear-gradient(160deg,#1d2b5a,#4a2a5a)"><div style="text-align:center;padding-top:80px"><div style="font-size:54px;font-weight:200">${time}</div><div>jueves, 4 de diciembre</div>${msg || ''}</div></div>`;
+
+  /* PC */
+  const desktop = (inner = '') => `${inner}<div class="taskbar"><i></i><i></i><i></i><i></i></div>`;
+  const browser = (url, page, bubble = '') => desktop(`<div class="win"><div class="win-bar"><span>◀ ▶ ⟳</span><span class="addr">🔒 ${url}</span><b>—▢✕</b></div><div class="win-body">${page}${bubble}</div></div>`);
+  const bubble = (file, size, tapOpen) => `<div class="dl-bubble"><strong>Descargas</strong>${file}<br><small style="color:#777">${size}</small><div class="bar"><i></i></div><span class="open" ${tapOpen ? 'data-tap="open"' : ''}>Abrir archivo</span></div>`;
+
+  const iloader = ({ email = '', pass = 0, typing = '', logged = false, devSel = false, modal = '', toast = '' } = {}) => desktop(`
+    <div class="win" style="inset:10px 14px 38px"><div class="win-bar" style="background:#0f0f11;color:#ccc"><span>iloader</span><span class="sp"></span><b style="color:#888">—▢✕</b></div>
+    <div class="win-body"><div class="il">
+      <div class="il-head"><div class="il-logo"></div><div><h3>iloader</h3><small>Sideloading Companion</small></div><span class="pill">Versión 2.4.3</span><span class="sp"></span><span class="tb">❤️ Donate</span><span class="tb">GitHub</span></div>
+      <div class="il-body">
+        <div>
+          <p class="lbl">Cuenta</p>
+          <div class="panel"><h4>Apple ID</h4>
+            ${logged
+              ? `<div class="ok-card"><small>Conectado como</small>${EMAIL}</div><span class="ib">Cerrar sesión</span>`
+              : `<div class="in ${email ? 'filled' : ''} ${typing === 'email' ? 'typing' : ''}" data-tap="email">${email || 'Correo electrónico de Apple ID...'}</div>
+                 <div class="in ${pass ? 'filled' : ''} ${typing === 'pass' ? 'typing' : ''}" data-tap="pass">${pass ? '•'.repeat(pass) : 'Contraseña de Apple ID...'}</div>
+                 <div class="chk"><i></i>Guardar credenciales</div>
+                 <span class="ib pri" data-tap="login">Iniciar sesión</span>`}
+          </div>
+          <p class="lbl">Administración</p>
+          <div class="list"><div class="ib">Administrar archivo de emparejamiento <span>Ctrl+P</span></div><div class="ib">Actualizar dispositivos <span>Ctrl+R</span></div><div class="ib">Certificados <span>Ctrl+Shift+C</span></div><div class="ib">App IDs <span>Ctrl+Shift+A</span></div></div>
+        </div>
+        <div>
+          <p class="lbl">Dispositivos <span>${devSel ? `Activo: ${DEV} (${IOS})` : 'Seleccionar un dispositivo'}</span></p>
+          <div class="panel"><h4>iDevice</h4>
+            <div class="devcard ${devSel ? 'active' : ''}" data-tap="device"><div>${DEV}<small>USB</small></div>${devSel ? '<span class="sel-pill">Seleccionado</span>' : ''}</div>
+            <span class="ib">Actualizar</span>
+          </div>
+          <p class="lbl">Instaladores <span>Elige una compilación</span></p>
+          <div class="panel"><span class="ib" data-tap="stable">SideStore (Estable)</span><span class="ib">SideStore (Nocturno)</span><span class="ib">LiveContainer + SideStore (Estable)</span><span class="ib">LiveContainer + SideStore (Nocturno)</span><span class="ib">Importar IPA</span></div>
+          <p class="lbl">Configuración</p>
+          <div class="panel" style="color:#8e8e93">Servidor Anisette: …</div>
+        </div>
+      </div>
+      ${modal}${toast}
+    </div></div></div>`);
+
+  const opModal = (states, done) => `<div class="modal-back"><div class="modal">
+      <h4>${done ? '¡SideStore instalado!' : 'Instalando SideStore'}</h4><p>${done ? 'Operación completada' : 'Por favor espera...'}</p>
+      ${['Descargar SideStore', 'Firmar e instalar SideStore', 'Colocar archivo de emparejamiento'].map((s, i) => `<div class="step"><i class="st ${states[i]}"></i>${s}</div>`).join('')}
+      ${done ? '<p style="margin:8px 0 0;color:#30d158">Abre SideStore y actualízalo para completar la instalación.</p>' : ''}
+    </div></div>`;
+
+  const card = (html) => `<div class="card-full">${html}</div>`;
+
+
+  /* ---------- Piezas del video 2 ---------- */
+  const DEVNAME = `Apple Development: ${EMAIL}`;
+  const settings = (inner, { back = '', title = '', big = '' } = {}) =>
+    `${sbar(false)}<div class="set">${back ? `<div class="back">‹ ${back}</div>` : '<div class="back"></div>'}${big ? `<h3>${big}</h3>` : ''}${title ? `<h4>${title}</h4>` : ''}${inner}</div>`;
+  const rw = (txt, { v = '', ch = true, ic = '', tap = '', cls = '' } = {}) =>
+    `<div class="rw ${cls}" ${tap ? `data-tap="${tap}"` : ''}>${ic ? `<span class="ic2" style="background:${ic}"></span>` : ''}<span>${txt}</span>${v ? `<span class="v">${v}</span>` : ''}${ch ? '<span class="ch"></span>' : ''}</div>`;
+
+  const sGeneral = () => settings(`<div class="grp">${rw('Información')}${rw('Actualización de software')}</div>
+      <div class="sec"> </div><div class="grp">${rw('AirDrop')}${rw('AirPlay y Continuidad')}</div>
+      <div class="sec"> </div><div class="grp">${rw('Fecha y hora')}${rw('Teclado')}${rw('Idioma y región')}</div>
+      <div class="sec"> </div><div class="grp">${rw('Admón. de dispositivos y VPN', { tap: 'mgmt' })}</div>
+      <div class="sec"> </div><div class="grp">${rw('Transferir o restablecer el iPhone')}</div>`, { back: 'Configuración', big: 'General' });
+
+  const sMgmt = () => settings(`<div class="sec">VPN</div><div class="grp">${rw('VPN', { v: 'Conectado' })}</div>
+      <div class="sec">App del desarrollador</div><div class="grp">${rw(DEVNAME, { tap: 'dev' })}</div>`, { back: 'General', title: 'Admón. de dispositivos y VPN' });
+
+  const sDev = (alert = '') => settings(`<div class="foot" style="margin-top:14px">Las apps del desarrollador “${DEVNAME}” no son de confianza en este iPhone y no se abrirán hasta que confíes en el desarrollador.</div>
+      <div class="sec"> </div><div class="grp">${rw(`Confiar en “${DEVNAME}”`, { ch: false, cls: 'lnk', tap: 'trust' })}</div>
+      <div class="sec">Apps de “${DEVNAME}”</div><div class="grp">${rw('SideStore', { ch: false, ic: 'linear-gradient(135deg,#8b5cf6,#3b0a8a)' })}</div>`, { back: 'Atrás', title: DEVNAME.length > 30 ? 'Apple Development' : DEVNAME }) + alert;
+
+  const sPrivacy = () => settings(`<div class="grp">${rw('Servicios de localización')}${rw('Rastreo')}</div>
+      <div class="sec" style="margin-top:60px">· · ·</div>
+      <div class="sec">Seguridad</div><div class="grp">${rw('Modo de desarrollador', { tap: 'devmode', v: 'Desactivado' })}${rw('Modo de aislamiento', { v: 'Desactivado' })}</div>`, { back: 'Configuración', big: 'Privacidad y seguridad' });
+
+  const sDevMode = (on, alert = '') => settings(`<div class="grp" style="margin-top:14px"><div class="rw" data-tap="toggle"><span>Modo de desarrollador</span><span class="sw ${on ? 'on' : ''}"></span></div></div>
+      <div class="foot">Si activas el Modo de desarrollador, se reduce la seguridad de tu iPhone.</div>`, { back: 'Privacidad y seguridad', title: 'Modo de desarrollador' }) + alert;
+
+  const boot = () => `<div class="boot"></div>`;
+
+  const ssLogin = (email = '', pass = 0, typing = '') => `${sbar(true)}<div class="sst">
+      <h3>Welcome to SideStore.</h3><p>Sign in with your Apple ID to get started.</p>
+      <div class="fl">APPLE ID</div><div class="fd ${email ? 'filled' : ''} ${typing === 'e' ? 'typing' : ''}" data-tap="ssemail">${email || 'name@email.com'}</div>
+      <div class="fl">PASSWORD</div><div class="fd ${pass ? 'filled' : ''} ${typing === 'p' ? 'typing' : ''}">${pass ? '•'.repeat(pass) : '••••••••'}</div>
+      <div class="sbtn" data-tap="signin">Sign in</div><div class="why">Why do we need this?</div></div>`;
+
+  const ssHow = () => `${sbar(true)}<div class="sst"><h3 style="text-align:center">How it works</h3>
+      <div class="how"><div><b>Launch SideStore</b><span>Leave SideStore running in the background on your idevice.</span></div>
+      <div><b>Connect to Wi-Fi and VPN</b><span>Enable LocalDevVPN and use Sidestore on the go.</span></div>
+      <div><b>Download Apps</b><span>Browse and download apps directly from SideStore.</span></div>
+      <div><b>Apps Refresh Automatically</b><span>Apps are refreshed in the background while you are on SideStore VPN!</span></div></div>
+      <div class="sbtn" data-tap="gotit">Got it</div></div>`;
+
+  const ssTabs = (on) => `<div class="tabs">${['News', 'Browse', 'My Apps', 'Settings'].map((t) => `<span class="${t === on ? 'on' : ''}" ${t === 'My Apps' ? 'data-tap="tabmy"' : ''}>${t}</span>`).join('')}</div>`;
+  const ssNews = () => `${sbar(true)}<div class="sst"><h3>News</h3><div class="card" style="height:120px"></div><div class="card" style="height:90px"></div>${ssTabs('News')}</div>`;
+  const ssMyApps = (alert = '') => `${sbar(true)}<div class="sst"><h3>My Apps</h3>
+      <div class="myapps-h"><b>Active</b><span class="chipb">Refresh All</span></div>
+      <div class="apprw"><div class="ico3"></div><div><b>SideStore</b><br><small style="color:#8e8e93">SideStore Team</small></div>
+        <div class="exp">Expires in<span class="days" data-tap="days">7 DAYS</span></div></div>
+      ${ssTabs('My Apps')}</div>${alert}`;
+
+
+  /* ---------- Piezas del video 3 ---------- */
+  const WEB = 'dropsneakpe.github.io';
+  const safari = (alert = '') => `${sbar(false)}<div class="saf"><div class="pg">
+      <div class="logo">AMUNP</div><div style="font-size:15px;font-weight:800;margin-top:12px">Descargar</div>
+      <div class="pills"><span>Android (.apk)</span><span class="on">iPhone (.ipa)</span><span>…</span></div>
+      <div style="font-size:10.5px;color:#555">Amunp.ipa · para instalar con SideStore</div>
+      <span class="dlb" data-tap="dlbtn">Descargar instalador</span></div>
+      <div class="addr">🔒 ${WEB}</div></div>${alert}`;
+
+  const filesApp = (picker) => `${sbar(false)}<div class="files">
+      ${picker ? '<div class="cancel">Cancelar</div>' : ''}<div class="back">‹ ${picker ? 'Explorar' : 'iCloud Drive'}</div><h3>Descargas</h3>
+      <div class="grid3"><div data-tap="ipa"><div class="doc ipa">IPA</div>Amunp.ipa<br><small>hoy</small></div>
+        <div><div class="doc">PDF</div>Documento<br><small>ayer</small></div><div><div class="doc">ZIP</div>Archivo<br><small>lun</small></div></div>
+      <div class="ftabs"><span>Recientes</span><span>Compartido</span><span class="on">Explorar</span></div></div>`;
+
+  const amRow = () => `<div class="apprw"><div class="ico3 am"></div><div><b>AMUNP</b><br><small style="color:#8e8e93">Amunp</small></div>
+        <div class="exp">Expires in<span class="days">7 DAYS</span></div></div>`;
+  const ssMy3 = ({ plusTap = false, busy = false, withAm = false } = {}) => `${sbar(true)}<div class="sst">
+      ${busy ? '<span class="spin"></span><div class="navprog"><i></i></div>' : `<span class="navplus" ${plusTap ? 'data-tap="plus"' : ''}>+</span>`}
+      <h3>My Apps</h3>
+      <div class="myapps-h"><b>Active</b><span class="chipb">Refresh All</span></div>
+      ${withAm ? amRow() : ''}
+      <div class="apprw"><div class="ico3"></div><div><b>SideStore</b><br><small style="color:#8e8e93">SideStore Team</small></div>
+        <div class="exp">Expires in<span class="days">7 DAYS</span></div></div>
+      ${ssTabs('My Apps')}</div>`;
+
+  const homeAm = () => `${sbar(true)}<div class="home"><div class="grid">
+      <div><div class="ic"></div>Fotos</div><div><div class="ic"></div>Cámara</div><div><div class="ic as"></div>App Store</div><div><div class="ic"></div>Configuración</div>
+      <div><div class="ic"></div>Safari</div><div><div class="ic vp"></div>LocalDevVPN</div><div><div class="ic ss" style="animation:none"></div>SideStore</div><div data-tap="amicon"><div class="ic am"></div>AMUNP</div>
+    </div></div>`;
+
+
+  /* ---------- Piezas del video 4 ---------- */
+  const row4 = (name, team, cls, days, dcls) => `<div class="apprw"><div class="ico3 ${cls}"></div><div><b>${name}</b><br><small style="color:#8e8e93">${team}</small></div>
+        <div class="exp">Expires in<span class="days ${dcls}">${days} DAYS</span></div></div>`;
+  const ssMy4 = ({ days = 2, busy = false, tap = false } = {}) => {
+    const d = days < 3 ? 'low' : 'fresh';
+    return `${sbar(true)}<div class="sst"><span class="navplus">+</span><h3>My Apps</h3>
+      <div class="myapps-h"><b>Active</b><span class="chipb" ${tap ? 'data-tap="refresh"' : ''}>${busy ? '<i class="spin2"></i>' : 'Refresh All'}</span></div>
+      ${row4('AMUNP', 'Amunp', 'am', days, d)}${row4('SideStore', 'SideStore Team', '', days, d)}
+      ${ssTabs('My Apps')}</div>`;
+  };
+
+  /* ---------- Escenas ---------- */
+  const S = [
+    { full: card(`<div class="k">VIDEO 4 DE 4 · CADA SEMANA</div><h2>Renovar AMUNP</h2>
+        <p>Con un Apple ID gratis, AMUNP y SideStore duran <b>7 días</b>.</p>
+        <p style="margin-top:8px">Renuévalas antes de que lleguen a 0. Toma menos de un minuto y no necesitas la PC.</p>`),
+      t: 'Qué haremos', s: 'Un minuto, una vez por semana.', dur: 6500 },
+
+    { focus: 'ph', ph: () => vpn(false), tap: 'connect',
+      t: 'Enciende el Wi-Fi y abre LocalDevVPN', s: 'Toca «Conectar».', dur: 5000 },
+
+    { focus: 'ph', ph: () => vpn(true),
+      t: 'Debe decir «Conectado»', s: 'Déjala así y sal de la app.', dur: 4500 },
+
+    { focus: 'ph', ph: () => ssMy4({ days: 2, tap: true }), tap: 'refresh',
+      t: 'Abre SideStore → My Apps y toca «Refresh All»', s: 'Está a la derecha de «Active». «Refresh All» significa «Renovar todo».',
+      n: 'El número de cada app son los días que le quedan.', dur: 6500 },
+
+    { focus: 'ph', ph: () => ssMy4({ days: 2, busy: true }),
+      t: 'Espera unos segundos', s: 'El botón se vuelve un círculo que gira. No cierres SideStore.', dur: 5000 },
+
+    { focus: 'ph', ph: () => ssMy4({ days: 7 }),
+      t: '¡Listo! Vuelven a 7 días', s: 'Repite esto cada semana.', dur: 5500 },
+
+    { full: card(`<div class="k">SI SE TE PASÓ LA FECHA</div><h2>Si llegó a 0 días</h2>
+        <ul><li>AMUNP y SideStore dejan de abrir.</li>
+        <li>Vuelve a instalar SideStore con la PC (<b>video 1</b>).</li>
+        <li><b>No borres AMUNP</b>: perderías lo que guardaste en ella.</li></ul>
+        <p style="margin-top:12px">¿Dudas? Escríbenos a <b>@amunp.lr</b>.</p>`),
+      t: 'Si se te pasó la fecha', s: 'No pasa nada grave, pero hay que usar la PC otra vez.', dur: 8000 },
+
+    { full: card(`<div class="k">FIN</div><h2>¡Todo listo!</h2>
+        <ul><li>✓ Video 1: preparar con la PC</li><li>✓ Video 2: permisos y SideStore</li><li>✓ Video 3: instalar AMUNP</li><li>✓ Video 4: renovar cada semana</li></ul>
+        <p style="margin-top:12px">Disfruta AMUNP.</p>`),
+      t: 'Terminaste', s: 'Recuerda: renueva cada semana.', dur: 7000 }
+  ];
+
+  /* ---------- Motor ---------- */
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage');
+  const tap = $('tap');
+  let i = 0;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = 0;
+  let tapTimer = 0;
+
+  $('prog').innerHTML = S.map(() => '<i></i>').join('');
+  [...$('prog').children].forEach((el, k) => el.addEventListener('click', () => go(k)));
+
+  function render() {
+    const sc = S[i];
+    clearTimeout(timer);
+    clearTimeout(tapTimer);
+    tap.classList.remove('show');
+    $('full').innerHTML = sc.full || '';
+    if (sc.pc) $('pc').innerHTML = sc.pc();
+    else if (!sc.full) $('pc').innerHTML = desktop('');
+    if (sc.ph) $('ph').innerHTML = sc.ph();
+    else if (!sc.full) $('ph').innerHTML = lockedPhone();
+    $('dev-pc').classList.toggle('dim', sc.focus === 'ph');
+    $('dev-ph').classList.toggle('dim', sc.focus === 'pc');
+    stage.classList.toggle('cabled', !!sc.cable);
+    $('num').textContent = `Paso ${i + 1}`;
+    $('cap-t').textContent = sc.t;
+    $('cap-s').textContent = sc.s || '';
+    $('cap-n').textContent = sc.n || '';
+    $('cap-link').innerHTML = sc.link ? `<div class="link"><code>${sc.link}</code><button type="button" data-copy="${sc.link}">Copiar</button></div>` : '';
+    $('count').textContent = `${i + 1} / ${S.length}`;
+    [...$('prog').children].forEach((el, k) => {
+      el.className = k < i ? 'done' : k === i ? 'now' : '';
+    });
+    if (sc.tap) tapTimer = setTimeout(() => showTap(sc.tap), 900);
+    if (playing && i < S.length - 1) timer = setTimeout(() => go(i + 1), sc.dur || 5000);
+  }
+
+  function showTap(name) {
+    const el = stage.querySelector(`[data-tap="${name}"]`);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const s = stage.getBoundingClientRect();
+    tap.style.left = `${r.left - s.left + r.width / 2}px`;
+    tap.style.top = `${r.top - s.top + r.height / 2}px`;
+    tap.classList.remove('show');
+    void tap.offsetWidth;
+    tap.classList.add('show');
+  }
+
+  function go(k) {
+    i = Math.max(0, Math.min(S.length - 1, k));
+    render();
+  }
+
+  // Copiar enlace: pausa el video para que dé tiempo a pegarlo
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    const url = btn.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch (err) {
+      const r = document.createRange();
+      r.selectNodeContents(btn.previousElementSibling);
+      getSelection().removeAllRanges();
+      getSelection().addRange(r);
+      document.execCommand('copy');
+    }
+    btn.textContent = '¡Copiado!';
+    setTimeout(() => { btn.textContent = 'Copiar'; }, 1600);
+    if (playing) {
+      playing = false;
+      $('play').textContent = '▶ Reproducir';
+      clearTimeout(timer);
+    }
+  });
+  $('prev').addEventListener('click', () => go(i - 1));
+  $('next').addEventListener('click', () => go(i + 1));
+  $('play').addEventListener('click', () => {
+    playing = !playing;
+    $('play').textContent = playing ? '⏸ Pausa' : '▶ Reproducir';
+    if (playing && i === S.length - 1) go(0); else render();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') go(i + 1);
+    if (e.key === 'ArrowLeft') go(i - 1);
+  });
+  window.addEventListener('resize', () => { if (S[i].tap) showTap(S[i].tap); });
+  $('play').textContent = playing ? '⏸ Pausa' : '▶ Reproducir';
+  render();
+}());
+</script>
+</body>
+</html>

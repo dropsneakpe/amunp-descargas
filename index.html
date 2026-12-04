@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="icono-192.png">
   <link rel="apple-touch-icon" href="icono-192.png">
-  <link rel="stylesheet" href="styles.css?v=2.1.0-4">
+  <link rel="stylesheet" href="styles.css?v=2.1.0-15">
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -56,9 +56,16 @@
       <div class="inicio-hero" id="inicio-hero">
         <canvas id="hero-inicio-canvas" class="stage-canvas" aria-hidden="true"></canvas>
         <div class="container inicio-hero-inner">
-          <div class="inicio-emblem">
-            <img src="assets/logo-blanco.svg" alt="" width="34" height="34">
-            <span>AMUNP</span>
+          <div class="disc-stage">
+            <button type="button" class="disc" id="hero-disc" aria-label="Disco de AMUNP. Arrástralo o usa las flechas para girarlo.">
+              <span class="disc-vinyl" id="disc-spin"><span class="disc-label"><img src="assets/logo-negro.svg" alt="" draggable="false"></span></span>
+              <span class="disc-shine" aria-hidden="true"></span>
+            </button>
+            <div class="disc-viz" aria-hidden="true">
+              <div class="viz-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="viz-lyric"><span>Sube</span> <span>el</span> <span>ritmo</span> <span>esta</span> <span>noche</span></p>
+            </div>
+            <span class="disc-hint">Gira el disco para cambiar de modo</span>
           </div>
           <h1 class="inicio-title">Toda tu música. Cero cortes. Suena brutal.</h1>
           <p class="inicio-lead">
@@ -74,7 +81,7 @@
             <div class="showcase-pills" role="tablist" aria-label="Vista previa en vivo de AMUNP">
               <button type="button" class="sc-pill is-active" data-sc="dj" role="tab" aria-selected="true">Modo Fiesta · 126 BPM</button>
               <button type="button" class="sc-pill" data-sc="karaoke" role="tab" aria-selected="false">Karaoke Sílabas · En vivo</button>
-              <button type="button" class="sc-pill" data-sc="eq" role="tab" aria-selected="false">EQ 10 Bandas · Válvula</button>
+              <button type="button" class="sc-pill" data-sc="eq" role="tab" aria-selected="false">Ecualizador · 10 bandas</button>
               <button type="button" class="sc-pill" data-sc="offline" role="tab" aria-selected="false">Offline · Pantalla apagada</button>
             </div>
             <div class="showcase-player">
@@ -89,106 +96,58 @@
         </div>
       </div>
 
-      <section class="inicio-plans-strip container reveal" aria-labelledby="strip-title">
-        <div class="strip-head">
-          <div>
-            <p class="kicker">Planes flexibles · Cancela cuando quieras</p>
-            <h2 id="strip-title">Elige cómo escuchar y gana descuentos por usarlo</h2>
+      <section class="demos container reveal" aria-labelledby="demos-title">
+        <h2 id="demos-title">Tócalo y hazlo tuyo</h2>
+
+        <article class="demo" id="demo-fondo">
+          <div class="demo-text">
+            <h3>Tu foto o video de fondo</h3>
+            <p>Ponlo en el Inicio y decide cuánto se ve y cuánto se desenfoca.</p>
+            <label class="demo-range">Cuánto se ve <input type="range" id="wall-see" min="15" max="55" step="5" value="35"></label>
+            <label class="demo-range">Desenfoque <input type="range" id="wall-blur" min="0" max="24" step="2" value="4"></label>
+            <small>Fondo de ejemplo. En la app usas tu propia foto o video.</small>
           </div>
-          <a href="#planes" class="strip-link">Ver beneficios y descuentos →</a>
-        </div>
-        <div class="strip-grid">
-          <a href="#plan-individual" class="strip-card reveal" data-plan-link="individual">
-            <span class="strip-tag">Individual · 1 cuenta</span>
-            <strong>1.er mes S/ 0</strong>
-            <span>Luego S/ 10/mes</span>
-          </a>
-          <a href="#plan-duo" class="strip-card reveal" data-plan-link="duo">
-            <span class="strip-tag">Duo · 2 cuentas</span>
-            <strong>1.er mes S/ 5</strong>
-            <span>Luego S/ 15/mes</span>
-          </a>
-          <a href="#plan-familiar" class="strip-card reveal" data-plan-link="familiar">
-            <span class="strip-tag">Familiar · 4 cuentas</span>
-            <strong>1.er mes S/ 10</strong>
-            <span>Luego S/ 25/mes</span>
-          </a>
-        </div>
-      </section>
+          <div class="wall-preview" aria-hidden="true">
+            <div class="wall-photo"></div>
+            <strong>Inicio</strong>
+            <span></span><span></span><span></span>
+          </div>
+        </article>
 
-      <section class="advantages-section container" aria-labelledby="adv-title">
-        <div class="adv-head reveal">
-          <p class="kicker">Experiencia AMUNP</p>
-          <h2 id="adv-title">Cuatro razones por las que se siente distinto</h2>
-        </div>
+        <article class="demo" id="demo-cifras">
+          <div class="demo-text">
+            <h3>Tus Cifras</h3>
+            <p>Mira lo que más escuchas.</p>
+            <div class="demo-options" data-demo="periodo" aria-label="Periodo">
+              <button type="button" class="chip is-active" data-value="mes" aria-pressed="true">Este mes</button>
+              <button type="button" class="chip" data-value="anio" aria-pressed="false">Este año</button>
+            </div>
+            <small>Datos de ejemplo.</small>
+          </div>
+          <ol class="ranking">
+            <li data-mes="42" data-anio="210"><span>Canción A</span><i></i><b></b></li>
+            <li data-mes="31" data-anio="388"><span>Canción B</span><i></i><b></b></li>
+            <li data-mes="24" data-anio="150"><span>Canción C</span><i></i><b></b></li>
+            <li data-mes="15" data-anio="265"><span>Canción D</span><i></i><b></b></li>
+          </ol>
+        </article>
 
-        <div class="adv-grid">
-          <article class="adv-card adv-dj reveal" tabindex="0">
-            <div class="adv-visual" aria-hidden="true">
-              <div class="dj-decks">
-                <div class="dj-deck"><span>DECK A</span><b>124 BPM</b></div>
-                <div class="dj-crossfader"><i class="dj-fader-knob"></i></div>
-                <div class="dj-deck"><span>DECK B</span><b>126 BPM</b></div>
-              </div>
-              <div class="dj-moods">
-                <span class="is-lit">Fiesta</span><span>Chill</span><span>Gym</span><span>Noche suave</span>
-              </div>
-              <div class="dj-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <article class="demo" id="demo-tarjeta">
+          <div class="demo-text">
+            <h3>Comparte un verso</h3>
+            <p>Toca una línea y mira cómo queda tu tarjeta.</p>
+            <div class="demo-options is-column" data-demo="verso" aria-label="Verso de ejemplo">
+              <button type="button" class="chip is-active" data-value="Hoy la noche suena a nosotros" aria-pressed="true">Hoy la noche suena a nosotros</button>
+              <button type="button" class="chip" data-value="Sube el volumen y quédate" aria-pressed="false">Sube el volumen y quédate</button>
+              <button type="button" class="chip" data-value="Cada canción guarda un lugar" aria-pressed="false">Cada canción guarda un lugar</button>
             </div>
-            <div class="adv-copy">
-              <span class="adv-kicker">Cerebro y Modo DJ</span>
-              <h3>Mezcla por ti. Aprende de ti.</h3>
-              <p>Cruces por BPM, voz del DJ y modos según tu momento, sin repetir las mismas canciones temprano.</p>
-            </div>
-          </article>
-
-          <article class="adv-card adv-karaoke reveal" tabindex="0">
-            <div class="adv-visual" aria-hidden="true">
-              <div class="depth-frame f1"><div class="depth-frame f2"><div class="depth-frame f3">
-                <p class="karaoke-line"><span>Sube</span> <span>el</span> <span>ritmo</span> <span>esta</span> <span>noche</span></p>
-                <span class="lyric-badge">Tarjeta lista para compartir</span>
-              </div></div></div>
-            </div>
-            <div class="adv-copy">
-              <span class="adv-kicker">Modo Karaoke y Letras</span>
-              <h3>Cada sílaba a tiempo.</h3>
-              <p>Letras sincronizadas línea por línea, vista karaoke limpia y tarjetas listas para compartir en historias.</p>
-            </div>
-          </article>
-
-          <article class="adv-card adv-eq reveal" tabindex="0">
-            <div class="adv-visual" aria-hidden="true">
-              <div class="eq-rack">
-                <span style="--h:58%"></span><span style="--h:76%"></span><span style="--h:44%"></span><span style="--h:68%"></span><span style="--h:88%"></span>
-                <span style="--h:62%"></span><span style="--h:74%"></span><span style="--h:82%"></span><span style="--h:54%"></span><span style="--h:66%"></span>
-              </div>
-              <div class="vinyl-chip">
-                <i class="vinyl-disc"></i>
-                <span>Fondos · Vinilos · Tema propio</span>
-              </div>
-            </div>
-            <div class="adv-copy">
-              <span class="adv-kicker">Ecualizador Pro y Personalización</span>
-              <h3>Sonido y estética a tu medida.</h3>
-              <p>Ajusta 10 bandas, graves, filtro DJ y personaliza tu reproductor con tus propios fondos y estilo.</p>
-            </div>
-          </article>
-
-          <article class="adv-card adv-offline reveal" tabindex="0">
-            <div class="adv-visual" aria-hidden="true">
-              <div class="lock-widget">
-                <div class="lock-top"><span>En segundo plano</span><b>0 anuncios</b></div>
-                <div class="lock-progress"><i></i></div>
-                <div class="lock-pill">Carpeta Offline lista</div>
-              </div>
-            </div>
-            <div class="adv-copy">
-              <span class="adv-kicker">Carpeta Offline y Cero Anuncios</span>
-              <h3>Sin señal, sin pausas, sin comerciales.</h3>
-              <p>Guarda tus favoritas en tu carpeta offline y sigue escuchando incluso con la pantalla apagada.</p>
-            </div>
-          </article>
-        </div>
+            <small>Versos de ejemplo.</small>
+          </div>
+          <div class="share-card">
+            <p id="share-verse" aria-live="polite">Hoy la noche suena a nosotros</p>
+            <span>AMUNP</span>
+          </div>
+        </article>
       </section>
 
       <section class="devices-banner container reveal" aria-labelledby="devices-title">
@@ -225,29 +184,18 @@
           </div>
 
           <div class="planes-stage">
-            <div class="circle-stage" id="circle-stage">
+            <div class="orbit-wrap" id="orbit-wrap" data-count="1">
+              <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="circle-stage" id="circle-stage" role="button" tabindex="0" aria-label="Cambiar de plan">
               <canvas id="hero-planes-canvas" aria-hidden="true"></canvas>
               <img src="assets/logo-negro.svg" alt="Logo AMUNP" class="circle-logo">
+            </div>
+              <p class="orbit-caption" aria-live="polite"><strong id="orbit-name">Individual · 1 cuenta</strong><span>Toca el disco para cambiar de plan</span></p>
             </div>
             <button type="button" class="anim-toggle" id="planes-anim-toggle" aria-label="Pausar animación" aria-pressed="false">||</button>
           </div>
         </div>
       </div>
-
-      <section class="features-band container reveal" aria-labelledby="features-title">
-        <h2 id="features-title">Todo el poder de AMUNP en cada plan</h2>
-        <div class="features-chips">
-          <span>Música sin fin</span>
-          <span>Cero anuncios</span>
-          <span>Audio de alta fidelidad</span>
-          <span>Ecualizador Pro y cruces</span>
-          <span>Cerebro y Modo DJ con voz</span>
-          <span>Modo Karaoke y letras</span>
-          <span>Escucha sin conexión</span>
-          <span>100% personalizable</span>
-          <span>Tus Cifras y ranking semanal</span>
-        </div>
-      </section>
 
       <section class="rewards-band container reveal" aria-labelledby="rewards-title">
         <div class="rewards-head">
@@ -255,11 +203,6 @@
           <h2 id="rewards-title">Quédate escuchando y paga menos</h2>
         </div>
         <div class="rewards-grid">
-          <div class="reward-card reveal">
-            <span class="reward-step">Mes 1</span>
-            <h3>Empiezas con precio promo</h3>
-            <p>Prueba Individual por <strong>S/ 0</strong>, Duo por <strong>S/ 5</strong> o Familiar por <strong>S/ 10</strong>.</p>
-          </div>
           <div class="reward-card reveal">
             <span class="reward-step">Pago del Mes 2</span>
             <h3>Código de invitado por 7 días</h3>
@@ -288,9 +231,6 @@
               <li>1 cuenta personal completa</li>
               <li>Música sin anuncios ni límites de saltos</li>
               <li>Modo DJ inteligente, Ecualizador Pro, Karaoke y Offline</li>
-              <li>Código gratis de 7 días para un amigo al pagar el 2.º mes</li>
-              <li><strong>-S/ 2/mes</strong> desde el 3.er mes si escuchas 40 h/mes</li>
-              <li>Cancela cuando quieras</li>
             </ul>
             <button type="button" class="pill-btn pill-primary full-w" data-choose-plan="individual">Elegir Individual</button>
           </article>
@@ -303,9 +243,6 @@
               <li>2 cuentas independientes para pareja o amigos</li>
               <li>Cada cuenta con su propio Cerebro DJ, listas y Cifras</li>
               <li>Música sin anuncios y carpeta Offline propia</li>
-              <li>Código gratis de 7 días para un amigo al pagar el 2.º mes</li>
-              <li>Reto de 40 h/mes y ranking semanal en cada cuenta</li>
-              <li>Cancela cuando quieras</li>
             </ul>
             <button type="button" class="pill-btn pill-primary full-w" data-choose-plan="duo">Elegir Duo</button>
           </article>
@@ -318,8 +255,6 @@
               <li>Hasta 4 cuentas independientes (ahorras S/ 5 frente a 2 Duos)</li>
               <li>Biblioteca, Modo DJ y carpeta Offline separada por persona</li>
               <li>Todas las funciones Pro incluidas en los 4 equipos</li>
-              <li>Código gratis de 7 días para un amigo al pagar el 2.º mes</li>
-              <li>Cancela cuando quieras</li>
             </ul>
             <button type="button" class="pill-btn pill-primary full-w" data-choose-plan="familiar">Elegir Familiar</button>
           </article>
@@ -332,7 +267,16 @@
       <div class="dl-hero">
         <canvas id="hero-dl-canvas" class="stage-canvas" aria-hidden="true"></canvas>
         <div class="container dl-hero-inner">
-          <img src="assets/logo-dorado.svg" alt="" width="44" height="44" class="dl-logo">
+          <div class="device-stage">
+            <button type="button" class="device" id="dl-device" data-platform="windows" aria-label="Cambiar de equipo">
+              <span class="device-screen">
+                <span class="device-ring"><img src="assets/logo-dorado.svg" alt=""></span>
+                <strong id="device-name">Windows</strong>
+              </span>
+              <span class="device-base" aria-hidden="true"></span>
+            </button>
+            <span class="device-hint">Toca el equipo para cambiar</span>
+          </div>
           <h1 class="dl-title">Descargar AMUNP</h1>
           <p class="dl-lead">Instala la app oficial en tu equipo y escucha sin anuncios.</p>
           <a id="primary-download" class="pill-btn pill-primary dl-main-btn" href="https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp-Setup.exe">
@@ -366,60 +310,20 @@
             <a id="selected-download-btn" class="pill-btn pill-secondary" href="https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.apk">Descargar instalador</a>
           </div>
 
-          <!-- Video tutorial interactivo simulado (PC + USB + iPhone) solo en iPhone -->
-          <div class="ios-sim-video" id="ios-sim-video" hidden>
-            <div class="sim-top">
-              <div class="sim-title-wrap">
-                <span class="sim-live-dot" aria-hidden="true"></span>
-                <strong>Tutorial animado · iPhone + PC (Pasos 1 al 5)</strong>
-              </div>
-              <button type="button" class="sim-play-btn" id="sim-play-toggle" aria-pressed="false">Pausar</button>
+          <!-- Videos simulados de instalación en iPhone (4 partes), solo en la pestaña iPhone -->
+          <div class="ios-videos" id="ios-videos" hidden>
+            <div class="iv-head">
+              <strong>Mira cómo se instala, paso a paso</strong>
+              <span>4 videos cortos. Los dos primeros son solo la primera vez.</span>
             </div>
-
-            <div class="sim-stage" id="sim-stage">
-              <div class="sim-devices" id="sim-devices">
-                <!-- Escena PC (visible en paso 1) -->
-                <div class="sim-pc" id="sim-pc">
-                  <div class="sim-pc-bar"><i></i><i></i><i></i><span>Windows · SideServer + iTunes</span></div>
-                  <div class="sim-pc-body">
-                    <div class="sim-pc-app">SideServer listo</div>
-                    <div class="sim-pc-status" id="sim-pc-status">Instalando SideStore…</div>
-                  </div>
-                </div>
-
-                <!-- Pulso USB animado -->
-                <div class="sim-usb" id="sim-usb" aria-hidden="true">
-                  <span class="sim-usb-label">USB</span>
-                  <div class="sim-usb-wire"><i></i></div>
-                </div>
-
-                <!-- Mockup iPhone realista -->
-                <div class="sim-iphone">
-                  <div class="sim-island" aria-hidden="true"></div>
-                  <div class="sim-screen" id="sim-screen">
-                    <div class="sim-ios-head" id="sim-ios-head">SideStore</div>
-                    <div class="sim-ios-card" id="sim-ios-card">
-                      <strong id="sim-ios-main">Pairing file guardado ✓</strong>
-                      <span id="sim-ios-sub">Conexión inicial completa</span>
-                    </div>
-                    <div class="sim-ios-bar" id="sim-ios-bar"><i></i></div>
-                  </div>
-                  <div class="sim-touch" id="sim-touch" aria-hidden="true"></div>
-                </div>
-              </div>
-              <p class="sim-caption" id="sim-caption">Paso 1: Conecta tu iPhone a la PC con cable USB para instalar SideStore y guardar el pairing file.</p>
+            <div class="iv-tabs" role="tablist" aria-label="Videos de instalación en iPhone">
+              <button type="button" role="tab" class="iv-tab is-active" data-iv="1" aria-selected="true" aria-controls="iv-frame"><b>1</b><span>Preparar con la PC</span></button>
+              <button type="button" role="tab" class="iv-tab" data-iv="2" aria-selected="false" aria-controls="iv-frame"><b>2</b><span>Permisos y SideStore</span></button>
+              <button type="button" role="tab" class="iv-tab" data-iv="3" aria-selected="false" aria-controls="iv-frame"><b>3</b><span>Instalar AMUNP</span></button>
+              <button type="button" role="tab" class="iv-tab" data-iv="4" aria-selected="false" aria-controls="iv-frame"><b>4</b><span>Renovar cada semana</span></button>
             </div>
-
-            <div class="sim-controls">
-              <div class="sim-progress"><i id="sim-progress-fill"></i></div>
-              <div class="sim-steps-tabs" role="tablist" aria-label="Escenas del tutorial">
-                <button type="button" class="sim-tab is-active" data-sim-step="0">Paso 1</button>
-                <button type="button" class="sim-tab" data-sim-step="1">Paso 2</button>
-                <button type="button" class="sim-tab" data-sim-step="2">Paso 3</button>
-                <button type="button" class="sim-tab" data-sim-step="3">Paso 4</button>
-                <button type="button" class="sim-tab" data-sim-step="4">Paso 5</button>
-              </div>
-            </div>
+            <iframe class="iv-frame" id="iv-frame" title="Video 1 de 4: preparar el iPhone con la PC" allow="clipboard-write"></iframe>
+            <a class="iv-open" id="iv-open" href="video-iphone-1.html" target="_blank" rel="noopener">Abrir este video en una pestaña nueva ↗</a>
           </div>
 
           <div class="guide-card reveal">
@@ -433,12 +337,6 @@
         </div>
       </section>
 
-      <section class="dl-devices-strip">
-        <div class="container dl-devices-strip-inner">
-          <h2>Una experiencia conectada en tus equipos</h2>
-          <p>Celular · Computadora · Tablet · Auto (Bluetooth) · Altavoz</p>
-        </div>
-      </section>
     </section>
   </main>
 
@@ -497,6 +395,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2.1.0-4"></script>
+  <script src="app.js?v=2.1.0-17"></script>
 </body>
 </html>

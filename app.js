@@ -61,39 +61,6 @@
     offline: { badge: 'OFFLINE', title: 'Carpeta privada sin internet', sub: 'Reproducción continua con la pantalla apagada y 0 anuncios' }
   };
 
-  const SIM_SCENES = [
-    {
-      showPc: true, head: 'PC + USB → iPhone', main: 'SideStore instalado ✓',
-      sub: 'Pairing file guardado en el iPhone', bar: '35%',
-      pcStatus: 'SideServer + iTunes Web activos',
-      caption: 'Paso 1 (solo 1.ª vez): Conecta el iPhone a la PC con cable USB para instalar SideStore y guardar el pairing file.'
-    },
-    {
-      showPc: false, head: 'Ajustes + StosVPN', main: 'Modo desarrollador: ON',
-      sub: 'Confiar en Apple ID · StosVPN conectada', bar: '55%',
-      pcStatus: '',
-      caption: 'Paso 2 (solo 1.ª vez): Confía en tu Apple ID, activa Modo de desarrollador, baja StosVPN/WireGuard y vincula SideStore.'
-    },
-    {
-      showPc: false, head: 'Safari → Archivos', main: 'Amunp.ipa (21.4 MB)',
-      sub: 'Guardado en En mi iPhone / Archivos', bar: '72%',
-      pcStatus: '',
-      caption: 'Paso 3: Descarga Amunp.ipa desde esta web en Safari y guárdalo en la app Archivos.'
-    },
-    {
-      showPc: false, head: 'SideStore · My Apps', main: 'AMUNP instalado ✓',
-      sub: 'Firmado sin PC · Listo en pantalla de inicio', bar: '100%',
-      pcStatus: '',
-      caption: 'Paso 4: Enciende Wi-Fi + VPN local, abre SideStore → My Apps → «+» y elige Amunp.ipa.'
-    },
-    {
-      showPc: false, head: 'SideStore · Refresh All', main: 'Renovado: 7 días ✓',
-      sub: 'Tus listas y descargas siguen intactas', bar: '100%',
-      pcStatus: '',
-      caption: 'Paso 5: Cada 4–6 días abre SideStore con Wi-Fi + VPN y toca «Refresh All» para no perder la firma.'
-    }
-  ];
-
   const GUIDES = {
     android: {
       label: 'Android',
@@ -115,13 +82,13 @@
     },
     ios: {
       label: 'iPhone',
-      tip: 'Cuenta gratuita de Apple: admite hasta 3 apps firmadas a la vez (SideStore ocupa 1). Si ya tienes SideStore listo, ve directo al paso 3.',
+      tip: 'Aviso: algunas personas están recibiendo un error al iniciar sesión en SideStore. Antes de empezar, escríbenos a @amunp.lr. La cuenta gratuita de Apple permite 3 apps a la vez (SideStore ocupa 1).',
       steps: [
-        { title: 'Prepara SideStore desde una PC (solo la 1.ª vez)', desc: 'En Windows instala iTunes (versión web) y SideServer/AltServer. Conecta el iPhone por cable, instala SideStore con tu Apple ID y guarda el pairing file.' },
-        { title: 'Activa permisos y VPN local (solo la 1.ª vez)', desc: 'Ajustes → General → VPN y gestión de dispositivos (Confiar) y activa Modo de desarrollador en Privacidad y seguridad. Baja StosVPN o WireGuard y vincula SideStore.' },
+        { title: 'Instala SideStore desde una PC (solo la 1.ª vez)', desc: 'En el iPhone (con código de bloqueo) baja LocalDevVPN del App Store. En la PC instala iTunes (de apple.com) e iloader (iloader.app). Conecta el cable, toca «Confiar», inicia sesión con tu Apple ID, elige tu iPhone y «SideStore (Estable)».' },
+        { title: 'Da permisos en el iPhone (solo la 1.ª vez)', desc: 'Configuración → General → Admón. de dispositivos y VPN → tu correo → Confiar → «Permitir y reiniciar». Luego Privacidad y seguridad → Modo de desarrollador. Al final conecta LocalDevVPN, inicia sesión en SideStore y en My Apps toca «7 DAYS».' },
         { title: 'Guarda Amunp.ipa en Archivos', desc: 'Descarga el archivo en Safari y guárdalo en la app Archivos.' },
-        { title: 'Instala AMUNP desde SideStore (sin PC)', desc: 'Enciende Wi-Fi y la VPN local, abre SideStore → My Apps → «+» y elige Amunp.ipa.' },
-        { title: 'Renueva cada 4–6 días con Refresh All', desc: 'Antes de cumplir 7 días, abre SideStore con Wi-Fi + VPN y toca «Refresh All» (no borra tus datos).' }
+        { title: 'Instala AMUNP desde SideStore (sin PC)', desc: 'Con Wi-Fi y LocalDevVPN conectada, abre SideStore → My Apps → «+» y elige Amunp.ipa.' },
+        { title: 'Renueva cada 4–6 días', desc: 'Antes de que pasen 7 días, con Wi-Fi y LocalDevVPN conectada, abre SideStore → My Apps → «Refresh All».' }
       ]
     }
   };
@@ -131,8 +98,6 @@
   let activePlatform = detectPlatform();
   const doneSteps = { android: new Set(), windows: new Set(), ios: new Set() };
   let planesAnimPaused = false;
-  let simStep = 0;
-  let simPaused = false;
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function detectPlatform() {
@@ -145,6 +110,13 @@
   /* ==================== NAVEGACIÓN ENTRE 3 VISTAS ==================== */
   function applyPlanOffer(planKey) {
     const p = PLANS[planKey] || PLANS.individual;
+    const orbit = document.getElementById('orbit-wrap');
+    if (orbit) {
+      const key = PLANS[planKey] ? planKey : 'individual';
+      orbit.dataset.count = { individual: 1, duo: 2, familiar: 4 }[key];
+      document.getElementById('orbit-name').textContent =
+        { individual: 'Individual · 1 cuenta', duo: 'Duo · 2 cuentas', familiar: 'Familiar · 4 cuentas' }[key];
+    }
     const t = document.getElementById('offer-title');
     const s = document.getElementById('offer-sub');
     const b = document.getElementById('offer-cta');
@@ -277,9 +249,21 @@
   });
 
   /* ==================== SHOWCASE EN VIVO (INICIO) ==================== */
+  const MODES = {
+    dj: { rgb: '245, 165, 36', speed: 1.8 },
+    karaoke: { rgb: '240, 90, 170', speed: 0.9 },
+    eq: { rgb: '56, 189, 248', speed: 1.2 },
+    offline: { rgb: '70, 201, 122', speed: 0.4 }
+  };
+  const MODE_ORDER = Object.keys(MODES);
+  let heroMode = 'dj';
   function selectShowcase(key) {
     const info = SHOWCASE[key];
     if (!info) return;
+    heroMode = key;
+    const hero = document.getElementById('inicio-hero');
+    hero.dataset.mode = key;
+    hero.style.setProperty('--mode-rgb', MODES[key].rgb);
     document.getElementById('sc-badge').textContent = info.badge;
     document.getElementById('sc-title').textContent = info.title;
     document.getElementById('sc-sub').textContent = info.sub;
@@ -290,9 +274,42 @@
     });
   }
   document.querySelectorAll('.sc-pill').forEach((btn) => {
-    btn.addEventListener('mouseenter', () => selectShowcase(btn.dataset.sc));
     btn.addEventListener('click', () => selectShowcase(btn.dataset.sc));
   });
+
+  /* ==================== DEMOS TOCABLES ==================== */
+  function paintRanking(periodo) {
+    const list = document.querySelector('.ranking');
+    if (!list) return;
+    const rows = [...list.children].sort((x, y) => y.dataset[periodo] - x.dataset[periodo]);
+    const max = Number(rows[0].dataset[periodo]);
+    rows.forEach((li) => {
+      li.querySelector('i').style.transform = `scaleX(${li.dataset[periodo] / max})`;
+      li.querySelector('b').textContent = `${li.dataset[periodo]} veces`;
+      list.appendChild(li);
+    });
+  }
+  document.querySelectorAll('.demo-options').forEach((group) => {
+    group.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      group.querySelectorAll('button').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      const value = btn.dataset.value;
+      if (group.dataset.demo === 'periodo') paintRanking(value);
+      if (group.dataset.demo === 'verso') document.getElementById('share-verse').textContent = value;
+    });
+  });
+  const wallPreview = document.querySelector('.wall-preview');
+  document.getElementById('wall-see')?.addEventListener('input', (e) => {
+    wallPreview.style.setProperty('--see', e.target.value / 100);
+  });
+  document.getElementById('wall-blur')?.addEventListener('input', (e) => {
+    wallPreview.style.setProperty('--blur', `${e.target.value}px`);
+  });
+  paintRanking('mes');
 
   /* ==================== PALABRA ROTATIVA EN PLANES ==================== */
   const WORDS = ['música', 'mezclas', 'karaoke', 'letras', 'offline'];
@@ -357,40 +374,53 @@
     copyModalText('Mensaje copiado al portapapeles.');
   });
 
-  /* ==================== VIDEO TUTORIAL SIMULADO (IPHONE) ==================== */
-  function renderSimScene(idx) {
-    simStep = ((idx % SIM_SCENES.length) + SIM_SCENES.length) % SIM_SCENES.length;
-    const sc = SIM_SCENES[simStep];
-    document.getElementById('sim-pc')?.classList.toggle('is-hidden', !sc.showPc);
-    document.getElementById('sim-usb')?.classList.toggle('is-hidden', !sc.showPc);
-    const pcStatus = document.getElementById('sim-pc-status');
-    if (pcStatus) pcStatus.textContent = sc.pcStatus;
-    document.getElementById('sim-ios-head').textContent = sc.head;
-    document.getElementById('sim-ios-main').textContent = sc.main;
-    document.getElementById('sim-ios-sub').textContent = sc.sub;
-    document.querySelector('#sim-ios-bar i').style.width = sc.bar;
-    document.getElementById('sim-caption').textContent = sc.caption;
-    document.getElementById('sim-progress-fill').style.width = `${((simStep + 1) / SIM_SCENES.length) * 100}%`;
-    document.querySelectorAll('.sim-tab').forEach((t, i) => t.classList.toggle('is-active', i === simStep));
+  /* ==================== VIDEOS DE IPHONE (4 PARTES) ==================== */
+  const IV_TITLES = {
+    1: 'Video 1 de 4: preparar el iPhone con la PC',
+    2: 'Video 2 de 4: dar permisos y abrir SideStore',
+    3: 'Video 3 de 4: instalar AMUNP',
+    4: 'Video 4 de 4: renovar cada semana'
+  };
+  const ivFrame = document.getElementById('iv-frame');
+  let ivObserver = null;
+
+  // El video vive en la misma web: el marco toma la altura de su contenido.
+  function fitIvFrame() {
+    try {
+      const doc = ivFrame && ivFrame.contentDocument;
+      if (doc && doc.body) ivFrame.style.height = `${Math.ceil(doc.body.getBoundingClientRect().height)}px`;
+    } catch (e) { /* sin acceso: se queda con la altura del CSS */ }
   }
 
-  document.querySelectorAll('.sim-tab').forEach((t) => {
-    t.addEventListener('click', () => renderSimScene(Number(t.dataset.simStep) || 0));
+  function showIosVideo(n) {
+    if (!ivFrame || !IV_TITLES[n]) return;
+    const url = `video-iphone-${n}.html?v=2`;
+    if (!ivFrame.getAttribute('src') || !ivFrame.getAttribute('src').endsWith(url)) ivFrame.src = url;
+    ivFrame.title = IV_TITLES[n];
+    const open = document.getElementById('iv-open');
+    if (open) open.href = url;
+    document.querySelectorAll('.iv-tab').forEach((t) => {
+      const on = t.dataset.iv === String(n);
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+  }
+
+  document.querySelectorAll('.iv-tab').forEach((t) => {
+    t.addEventListener('click', () => showIosVideo(Number(t.dataset.iv)));
   });
 
-  document.getElementById('sim-play-toggle')?.addEventListener('click', (e) => {
-    simPaused = !simPaused;
-    e.currentTarget.textContent = simPaused ? 'Reproducir' : 'Pausar';
-    e.currentTarget.setAttribute('aria-pressed', String(simPaused));
-  });
-
-  if (!reduceMotion) {
-    setInterval(() => {
-      if (activeView === 'descargar' && activePlatform === 'ios' && !simPaused) {
-        renderSimScene(simStep + 1);
+  ivFrame?.addEventListener('load', () => {
+    fitIvFrame();
+    if (ivObserver) ivObserver.disconnect();
+    try {
+      if (typeof ResizeObserver === 'function') {
+        ivObserver = new ResizeObserver(fitIvFrame);
+        ivObserver.observe(ivFrame.contentDocument.body);
       }
-    }, 4500);
-  }
+    } catch (e) { /* sin acceso al documento interno */ }
+  });
+  window.addEventListener('resize', fitIvFrame);
 
   /* ==================== DESCARGAS Y GUÍA INTERACTIVA ==================== */
   function renderDownloads() {
@@ -412,8 +442,28 @@
     if (sFile) sFile.textContent = `${selected.archivo} · ${selected.tamano}`;
     if (sBtn) sBtn.href = selected.url;
 
-    const simBox = document.getElementById('ios-sim-video');
-    if (simBox) simBox.hidden = activePlatform !== 'ios';
+    const device = document.getElementById('dl-device');
+    if (device && device.dataset.platform !== activePlatform) {
+      device.dataset.platform = activePlatform;
+      // reinicia la animación de entrada y del anillo
+      device.classList.remove('is-in');
+      void device.offsetWidth;
+      device.classList.add('is-in');
+    }
+    const dName = document.getElementById('device-name');
+    if (dName) dName.textContent = GUIDES[activePlatform].label;
+
+    const ivBox = document.getElementById('ios-videos');
+    if (ivBox) {
+      ivBox.hidden = activePlatform !== 'ios';
+      // El video se carga recién cuando se abre la pestaña iPhone (así no corre oculto).
+      if (!ivBox.hidden) {
+        if (!ivFrame.getAttribute('src')) showIosVideo(1);
+        requestAnimationFrame(fitIvFrame);
+      }
+    }
+    // En iPhone los videos reemplazan la lista de pasos; el aviso se queda.
+    document.querySelector('.guide-card')?.classList.toggle('is-ios', activePlatform === 'ios');
 
     const fVer = document.getElementById('footer-version');
     if (fVer) fVer.textContent = data.version;
@@ -455,7 +505,6 @@
       const toggle = () => {
         if (done.has(idx)) done.delete(idx);
         else done.add(idx);
-        if (activePlatform === 'ios') renderSimScene(idx);
         renderGuide();
       };
       li.addEventListener('click', toggle);
@@ -549,8 +598,8 @@
       const gx = w * (0.35 + pointerX * 0.3);
       const gy = h * (0.25 + pointerY * 0.3);
       const grad = ctx.createRadialGradient(gx, gy, 10, gx, gy, Math.max(w, h) * 0.48);
-      grad.addColorStop(0, 'rgba(245, 165, 36, 0.20)');
-      grad.addColorStop(1, 'rgba(245, 165, 36, 0)');
+      grad.addColorStop(0, `rgba(${MODES[heroMode].rgb}, 0.20)`);
+      grad.addColorStop(1, `rgba(${MODES[heroMode].rgb}, 0)`);
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
@@ -561,17 +610,25 @@
         const dist = Math.abs((i + 0.5) / cols - pointerX);
         const boost = Math.max(0, 1 - dist * 2.4);
         const bh = 18 + Math.abs(Math.sin(phase * 1.4 + i * 0.38)) * (48 + boost * 64);
-        ctx.fillStyle = `rgba(245, 165, 36, ${0.08 + boost * 0.14})`;
+        ctx.fillStyle = `rgba(${MODES[heroMode].rgb}, ${0.08 + boost * 0.14})`;
         ctx.fillRect(i * step + step * 0.3, h - bh, Math.max(2, step * 0.35), bh);
       }
 
-      // Ondas armónicas
-      for (let i = 0; i < 4; i += 1) {
+      // Ondas vivas: cada línea ondula por su cuenta y se abulta cerca del cursor
+      for (let i = 0; i < 5; i += 1) {
+        const base = h * (0.4 + i * 0.045);
+        const amp = 22 + i * 7 + Math.sin(phase * 0.7 + i * 1.7) * 14;
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(245, 165, 36, ${0.24 - i * 0.04})`;
+        ctx.strokeStyle = `rgba(${MODES[heroMode].rgb}, ${0.3 - i * 0.045})`;
         ctx.lineWidth = 1.6;
-        for (let x = 0; x <= w; x += 14) {
-          const y = h * 0.46 + Math.sin(x * 0.008 + phase + i * 1.05) * (24 + i * 11 + pointerY * 14);
+        for (let x = 0; x <= w + 10; x += 10) {
+          const near = Math.exp(-(((x / w - pointerX) * 5) ** 2));
+          // dos ondas en sentidos opuestos: la forma cambia, no solo se desplaza
+          const y = base
+            + Math.sin(x * 0.009 + phase * (1.1 + i * 0.16) + i) * amp * (0.65 + 0.35 * Math.sin(phase * 1.3 + x * 0.003))
+            + Math.sin(x * 0.021 - phase * (1.9 - i * 0.2) + i * 2.3) * amp * 0.45
+            + Math.sin(x * 0.05 - phase * 5) * near * 22
+            + (pointerY - 0.5) * near * 90;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
@@ -584,7 +641,7 @@
         const sy = ((s.y - phase * 0.02 * s.sp + 10) % 1) * h;
         ctx.beginPath();
         ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 196, 86, 0.36)';
+        ctx.fillStyle = `rgba(${MODES[heroMode].rgb}, 0.36)`;
         ctx.fill();
       });
     }
@@ -632,7 +689,7 @@
     }
 
     function frame() {
-      phase += 0.024;
+      phase += 0.024 * (activeView === 'inicio' ? MODES[heroMode].speed : 1);
       if (activeView === 'inicio') {
         const ctx = resize(cInicio);
         if (ctx) drawInicioStage(ctx, cInicio.width, cInicio.height);
@@ -654,11 +711,196 @@
     e.currentTarget.setAttribute('aria-pressed', String(planesAnimPaused));
   });
 
-  renderSimScene(0);
   renderDownloads();
+  /* ==================== EQUIPO INTERACTIVO (DESCARGAR) ==================== */
+  function startDlDevice() {
+    const device = document.getElementById('dl-device');
+    if (!device) return;
+    const order = ['windows', 'android', 'ios'];
+    device.addEventListener('click', () => {
+      activePlatform = order[(order.indexOf(activePlatform) + 1) % order.length];
+      renderDownloads();
+      renderGuide();
+    });
+    if (reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const hero = device.closest('.dl-hero');
+    hero.addEventListener('pointermove', (e) => {
+      const r = device.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 360));
+      const y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / 260));
+      device.style.setProperty('--rx', `${-y * 14}deg`);
+      device.style.setProperty('--ry', `${x * 22}deg`);
+    });
+    hero.addEventListener('pointerleave', () => {
+      device.style.removeProperty('--rx');
+      device.style.removeProperty('--ry');
+    });
+  }
+
+  /* ==================== ÓRBITA DE PLANES ==================== */
+  function startPlanOrbit() {
+    const wrap = document.getElementById('orbit-wrap');
+    const coin = document.getElementById('circle-stage');
+    if (!wrap || !coin) return;
+    const dots = [...wrap.querySelectorAll('.orbit i')];
+    const order = ['individual', 'duo', 'familiar'];
+    let turn = 0.6;
+    let prev = performance.now();
+    let flips = 0;
+    let tx = 0;
+    let ty = 0;
+    const paintCoin = () => { coin.style.transform = `rotateX(${tx}deg) rotateY(${ty + flips * 360}deg)`; };
+
+    const next = () => {
+      const current = document.getElementById('offer-cta').dataset.choosePlan;
+      applyPlanOffer(order[(order.indexOf(current) + 1) % order.length]);
+      if (!reduceMotion) flips += 1;
+      paintCoin();
+    };
+    coin.addEventListener('click', next);
+    coin.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        next();
+      }
+    });
+    if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      wrap.addEventListener('pointermove', (e) => {
+        const r = wrap.getBoundingClientRect();
+        ty = ((e.clientX - r.left) / r.width - 0.5) * 34;
+        tx = -((e.clientY - r.top) / r.height - 0.5) * 34;
+        paintCoin();
+      });
+      wrap.addEventListener('pointerleave', () => {
+        tx = 0;
+        ty = 0;
+        paintCoin();
+      });
+    }
+
+    function tick(now) {
+      const dt = Math.min(40, now - prev);
+      prev = now;
+      if (activeView === 'planes') {
+        if (!planesAnimPaused && !reduceMotion) turn += dt * 0.0009;
+        const count = Number(wrap.dataset.count);
+        const r = wrap.clientWidth * 0.47;
+        dots.forEach((dot, i) => {
+          const angle = turn + (i * Math.PI * 2) / count;
+          const depth = Math.sin(angle); // > 0: delante del disco
+          dot.style.opacity = i < count ? '1' : '0';
+          dot.style.zIndex = depth > 0 ? '3' : '0';
+          dot.style.transform =
+            `translate(${Math.cos(angle) * r}px, ${depth * r * 0.34}px) scale(${0.85 + depth * 0.25})`;
+        });
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ==================== DISCO INTERACTIVO ==================== */
+  function startHeroDisc() {
+    const disc = document.getElementById('hero-disc');
+    const vinyl = document.getElementById('disc-spin');
+    if (!disc || !vinyl) return;
+    const IDLE = reduceMotion ? 0 : 0.012; // grados por ms: giro lento en reposo
+    let angle = 0;
+    let speed = IDLE;
+    let dragging = false;
+    let lastA = 0;
+    let lastT = 0;
+    let travel = 0; // grados girados a mano desde el último cambio de modo
+    const stepMode = (dir) => {
+      const n = MODE_ORDER.length;
+      selectShowcase(MODE_ORDER[(MODE_ORDER.indexOf(heroMode) + dir + n) % n]);
+    };
+    let prev = performance.now();
+
+    const pointerAngle = (e) => {
+      const r = disc.getBoundingClientRect();
+      return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI;
+    };
+    const paint = () => { vinyl.style.transform = `rotate(${angle}deg)`; };
+
+    disc.addEventListener('pointerdown', (e) => {
+      if (dragging || e.button !== 0) return;
+      dragging = true;
+      speed = 0;
+      travel = 0;
+      lastA = pointerAngle(e);
+      lastT = e.timeStamp;
+      disc.setPointerCapture(e.pointerId);
+      disc.classList.add('is-dragging');
+    });
+    disc.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const a = pointerAngle(e);
+      const delta = ((a - lastA + 540) % 360) - 180;
+      angle += delta;
+      travel += delta;
+      if (Math.abs(travel) >= 90) {
+        stepMode(Math.sign(travel));
+        travel -= Math.sign(travel) * 90;
+      }
+      speed = Math.max(-1.4, Math.min(1.4, delta / Math.max(8, e.timeStamp - lastT)));
+      lastA = a;
+      lastT = e.timeStamp;
+      paint();
+    });
+    const release = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (reduceMotion || e.timeStamp - lastT > 90) speed = IDLE;
+      disc.classList.remove('is-dragging');
+    };
+    disc.addEventListener('pointerup', release);
+    disc.addEventListener('pointercancel', release);
+    disc.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const dir = e.key === 'ArrowRight' ? 1 : -1;
+      angle += dir * 90;
+      stepMode(dir);
+      paint();
+    });
+
+    // Inclinación 3D siguiendo el cursor (solo con mouse)
+    const hero = document.getElementById('inicio-hero');
+    if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      hero.addEventListener('pointermove', (e) => {
+        const r = disc.getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 420));
+        const y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / 320));
+        disc.style.setProperty('--rx', `${-y * 18}deg`);
+        disc.style.setProperty('--ry', `${x * 20}deg`);
+      });
+      hero.addEventListener('pointerleave', () => {
+        disc.style.removeProperty('--rx');
+        disc.style.removeProperty('--ry');
+      });
+    }
+
+    function tick(now) {
+      const dt = Math.min(40, now - prev);
+      prev = now;
+      if (!dragging && activeView === 'inicio') {
+        speed += (IDLE - speed) * (1 - Math.exp(-dt / 700)); // inercia
+        angle = (angle + speed * dt) % 360;
+        paint();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   renderGuide();
   routeFromHash();
   startCanvasLoops();
+  selectShowcase('dj');
+  startHeroDisc();
+  startPlanOrbit();
+  startDlDevice();
 
   fetch('version.json', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
