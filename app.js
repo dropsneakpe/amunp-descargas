@@ -54,11 +54,13 @@
     },
     ios: {
       label: 'iPhone',
-      tip: 'Con cuenta gratuita de Apple recuerda tocar «Refresh All» en SideStore cada 4–6 días usando Wi-Fi + StosVPN.',
+      tip: 'Cuenta gratuita de Apple: permite hasta 3 apps firmadas a la vez (SideStore ocupa 1). Si ya tienes SideStore configurado, pasa directo al paso 3.',
       steps: [
-        { title: 'Ten SideStore y StosVPN listos (solo 1.ª vez)', desc: 'Requiere la configuración inicial única de SideStore desde una PC y StosVPN desde la App Store.' },
-        { title: 'Guarda Amunp.ipa en Archivos', desc: 'Descarga el archivo .ipa en Safari y guárdalo en la app Archivos de tu iPhone.' },
-        { title: 'Instala desde SideStore', desc: 'Enciende StosVPN con Wi-Fi, abre SideStore → My Apps → «+» y selecciona Amunp.ipa.' }
+        { title: 'Prepara SideStore desde una PC (solo la 1.ª vez)', desc: 'En Windows instala iTunes (versión web) y SideServer/AltServer. Conecta el iPhone por cable, instala SideStore con tu Apple ID y guarda el archivo de emparejamiento (pairing file) en tu iPhone.' },
+        { title: 'Activa permisos y la VPN local (solo la 1.ª vez)', desc: 'En Ajustes → General → VPN y gestión de dispositivos toca «Confiar», y activa «Modo de desarrollador» en Privacidad y seguridad (reinicia). Baja StosVPN o WireGuard de la App Store, actívala y vincula SideStore con el archivo de emparejamiento.' },
+        { title: 'Guarda Amunp.ipa en Archivos', desc: 'Descarga Amunp.ipa desde esta página en Safari y guárdalo en la app Archivos (Compartir → Guardar en Archivos).' },
+        { title: 'Instala AMUNP desde SideStore (sin PC)', desc: 'Con Wi-Fi y la VPN local encendidos, abre SideStore → My Apps → toca «+» y elige Amunp.ipa. Aparecerá en tu inicio sin borrar datos.' },
+        { title: 'Renueva cada 4–6 días con Refresh All', desc: 'Antes de cumplir 7 días, enciende Wi-Fi y la VPN local, abre SideStore y toca «Refresh All» (se puede automatizar con Atajos). Si vence, no pierdes datos, pero deberás reconectar a la PC.' }
       ]
     }
   };
