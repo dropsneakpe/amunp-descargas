@@ -1,0 +1,31 @@
+{
+  "version": "2.1.0",
+  "fecha": "2026-12-04",
+  "url": "https://dropsneakpe.github.io/amunp-descargas/",
+  "notas": [
+    "Perfil completo de artistas con todas sus canciones, álbumes y sencillos.",
+    "Recuerda la última canción de YouTube Music al volver a abrir la app.",
+    "Modo DJ sin repeticiones tempranas y control para apagar la voz del DJ.",
+    "Vistas dedicadas de Biblioteca y Offline, más soporte actualizado para iPhone."
+  ],
+  "descargas": {
+    "android": {
+      "archivo": "Amunp.apk",
+      "tamano": "71.8 MB",
+      "sha256": "3ab333c5be5fba44d123b67fccc9fd5bad9a7ec48e5b39e29e84ea935cc58275",
+      "url": "https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.apk"
+    },
+    "windows": {
+      "archivo": "Amunp-Setup.exe",
+      "tamano": "22.0 MB",
+      "sha256": "c2362623baefdaa92fc35718030694bf8b93d81cf453bf7783e125410356db74",
+      "url": "https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp-Setup.exe"
+    },
+    "ios": {
+      "archivo": "Amunp.ipa",
+      "tamano": "21.4 MB",
+      "sha256": "b73d1d34b974db217ad2cd945cb36bcda1567fe78ca9ea5647aa57a0dcd2ef4d",
+      "url": "https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.ipa"
+    }
+  }
+}

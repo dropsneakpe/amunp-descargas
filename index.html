@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Descarga oficial de AMUNP para Android, Windows e iPhone. Un solo enlace fijo con la última versión.">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>AMUNP · Descargas oficiales</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="icono-192.png">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio">
+        <img src="icono-192.png" alt="" width="30" height="30" class="brand-logo">
+        <span class="brand-name">AMUNP</span>
+      </a>
+      <nav class="topnav" aria-label="Navegación principal">
+        <a href="#plataformas">Instaladores</a>
+        <a href="#guia">Guía paso a paso</a>
+        <a href="#novedades">Novedades</a>
+      </nav>
+      <span class="version-pill" id="top-version">v2.1.0</span>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Enlace permanente · Siempre la última compilación</span>
+        </p>
+        <h1 id="hero-title" class="hero-title">Tu música, siempre en la última versión.</h1>
+        <p class="hero-lead">
+          Guarda esta página una sola vez. Desde aquí descargas directamente el instalador oficial para
+          <strong>Android</strong>, <strong>Windows</strong> o <strong>iPhone</strong>, sin perder tus listas ni esperar archivos por chat.
+        </p>
+
+        <div class="detected-card" id="detected-card">
+          <div class="detected-meta">
+            <span class="detected-label" id="detected-badge">Detectado para tu equipo</span>
+            <span class="detected-file" id="detected-file">Amunp-Setup.exe · 22.0 MB</span>
+          </div>
+          <div class="detected-actions">
+            <a id="primary-download" class="btn-primary" href="https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp-Setup.exe">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.8-3.8 1.4 1.4-6.2 6.2-6.2-6.2 1.4-1.4L10 14.2V3h2ZM5 19h14v2H5v-2Z"/></svg>
+              <span id="primary-download-label">Descargar para Windows</span>
+            </a>
+            <button type="button" class="btn-ghost" id="copy-sha-btn" aria-label="Copiar huella SHA-256">
+              <span id="copy-sha-label">SHA-256</span>
+            </button>
+          </div>
+          <p class="hash-line" id="detected-hash" title="Huella SHA-256 para verificar integridad">sha256: cargando…</p>
+        </div>
+      </div>
+
+      <aside class="dock" id="plataformas" aria-label="Todos los instaladores">
+        <div class="dock-head">
+          <h2>Los 3 instaladores</h2>
+          <span class="dock-ver" id="dock-version">v2.1.0</span>
+        </div>
+
+        <div class="platform-list" role="list">
+          <article class="platform-row is-active" data-platform="android" role="listitem">
+            <button type="button" class="platform-select" data-select="android">
+              <span class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17.6 9.5l1.6-2.7a.5.5 0 0 0-.2-.7.5.5 0 0 0-.7.2l-1.6 2.8A9.8 9.8 0 0 0 12 8c-1.7 0-3.3.4-4.7 1.1L5.7 6.3a.5.5 0 0 0-.7-.2.5.5 0 0 0-.2.7l1.6 2.7A8.3 8.3 0 0 0 3 16h18a8.3 8.3 0 0 0-3.4-6.5ZM8.5 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
+              </span>
+              <span class="platform-info">
+                <strong>Android</strong>
+                <small id="meta-android">Amunp.apk · 71.8 MB</small>
+              </span>
+            </button>
+            <a class="row-dl" id="dl-android" href="https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.apk" aria-label="Descargar AMUNP para Android">
+              Descargar
+            </a>
+          </article>
+
+          <article class="platform-row" data-platform="windows" role="listitem">
+            <button type="button" class="platform-select" data-select="windows">
+              <span class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4V11.5H3V5.5Zm8.5-1.3L21 2.8V11.5h-9.5V4.2ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21v8.7l-9.5-1.4V12.5Z"/></svg>
+              </span>
+              <span class="platform-info">
+                <strong>Windows</strong>
+                <small id="meta-windows">Amunp-Setup.exe · 22.0 MB</small>
+              </span>
+            </button>
+            <a class="row-dl" id="dl-windows" href="https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp-Setup.exe" aria-label="Descargar AMUNP para Windows">
+              Descargar
+            </a>
+          </article>
+
+          <article class="platform-row" data-platform="ios" role="listitem">
+            <button type="button" class="platform-select" data-select="ios">
+              <span class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4-.1 0-2.5-.9-2.5-3.5ZM14.3 6.3c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2Z"/></svg>
+              </span>
+              <span class="platform-info">
+                <strong>iPhone (.ipa)</strong>
+                <small id="meta-ios">Amunp.ipa · 21.4 MB · SideStore</small>
+              </span>
+            </button>
+            <a class="row-dl" id="dl-ios" href="https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.ipa" aria-label="Descargar AMUNP para iPhone">
+              Descargar
+            </a>
+          </article>
+        </div>
+
+        <p class="dock-note">
+          Al actualizar encima no se borran tus listas, códigos ni música guardada.
+        </p>
+      </aside>
+    </section>
+
+    <section class="guide-section" id="guia" aria-labelledby="guide-title">
+      <div class="section-head">
+        <div>
+          <h2 id="guide-title">Guía interactiva de instalación</h2>
+          <p class="section-sub">Marca cada paso conforme avanzas. Elige tu dispositivo:</p>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Dispositivo para la guía">
+          <button type="button" role="tab" class="seg-btn is-active" data-tab="android" aria-selected="true">Android</button>
+          <button type="button" role="tab" class="seg-btn" data-tab="windows" aria-selected="false">Windows</button>
+          <button type="button" role="tab" class="seg-btn" data-tab="ios" aria-selected="false">iPhone</button>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-progress">
+          <span id="guide-progress-text">0 de 3 pasos completados</span>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="guide-progress-fill"></div></div>
+        </div>
+        <ol class="steps-list" id="guide-steps"></ol>
+        <p class="guide-tip" id="guide-tip"></p>
+      </div>
+    </section>
+
+    <section class="changelog-section" id="novedades" aria-labelledby="changelog-title">
+      <div class="section-head">
+        <div>
+          <h2 id="changelog-title">Qué trae esta versión</h2>
+          <p class="section-sub" id="changelog-date">Versión 2.1.0 · Publicada el 04/12/2026</p>
+        </div>
+        <button type="button" class="btn-ghost" id="copy-page-link">Copiar enlace fijo</button>
+      </div>
+      <ul class="notes-grid" id="changelog-list">
+        <li>Perfil completo de artistas con todas sus canciones, álbumes y sencillos.</li>
+        <li>Recuerda la última canción de YouTube Music al volver a abrir la app.</li>
+        <li>Modo DJ sin repeticiones tempranas y control para apagar la voz del DJ.</li>
+        <li>Vistas dedicadas de Biblioteca y Offline, más soporte actualizado para iPhone.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>AMUNP · Portal oficial de descargas</span>
+    <span class="footer-right">Enlace fijo: no necesitas pedir archivos nuevos</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
