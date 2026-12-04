@@ -30,20 +30,69 @@
   const PLANS = {
     individual: {
       name: 'Premium Individual',
+      offerTitle: 'Prueba 1 mes de Premium Individual por S/ 0',
+      offerSub: 'Después, S/ 10/mes · 1 cuenta personal',
+      ctaText: 'Probar Individual por S/ 0',
       pricing: '1.er mes S/ 0 · Después S/ 10/mes',
       message: 'Hola @amunp.lr, quiero activar el plan Premium Individual de AMUNP (1 cuenta · 1.er mes S/ 0, luego S/ 10/mes, con código de invitado de 7 días al 2.º mes y reto de 40 h). ¿Cómo procedo?'
     },
     duo: {
       name: 'Premium Duo',
+      offerTitle: 'Prueba 1 mes de Premium Duo por S/ 5',
+      offerSub: 'Después, S/ 15/mes en total · 2 cuentas independientes',
+      ctaText: 'Probar Duo por S/ 5',
       pricing: '1.er mes S/ 5 · Después S/ 15/mes en total',
       message: 'Hola @amunp.lr, quiero activar el plan Premium Duo de AMUNP (2 cuentas · 1.er mes S/ 5, luego S/ 15/mes en total, con código de invitado de 7 días al 2.º mes). ¿Cómo procedo?'
     },
     familiar: {
       name: 'Premium Familiar',
+      offerTitle: 'Prueba 1 mes de Premium Familiar por S/ 10',
+      offerSub: 'Después, S/ 25/mes en total · Hasta 4 cuentas',
+      ctaText: 'Probar Familiar por S/ 10',
       pricing: '1.er mes S/ 10 · Después S/ 25/mes en total',
       message: 'Hola @amunp.lr, quiero activar el plan Premium Familiar de AMUNP (hasta 4 cuentas independientes · 1.er mes S/ 10, luego S/ 25/mes en total, con código de invitado de 7 días al 2.º mes). ¿Cómo procedo?'
     }
   };
+
+  const SHOWCASE = {
+    dj: { badge: 'CEREBRO DJ', title: 'Cruce automático 124 → 126 BPM', sub: 'Sin repeticiones tempranas · Voz del DJ lista' },
+    karaoke: { badge: 'KARAOKE', title: 'Sílabas sincronizadas en vivo', sub: 'Exporta tarjetas de hasta 5 líneas con logo AMUNP' },
+    eq: { badge: 'AUDIO PRO', title: 'Ecualizador de 10 bandas y filtro DJ', sub: 'Fondos propios, tema oscuro/claro y vista vinilo' },
+    offline: { badge: 'OFFLINE', title: 'Carpeta privada sin internet', sub: 'Reproducción continua con la pantalla apagada y 0 anuncios' }
+  };
+
+  const SIM_SCENES = [
+    {
+      showPc: true, head: 'PC + USB → iPhone', main: 'SideStore instalado ✓',
+      sub: 'Pairing file guardado en el iPhone', bar: '35%',
+      pcStatus: 'SideServer + iTunes Web activos',
+      caption: 'Paso 1 (solo 1.ª vez): Conecta el iPhone a la PC con cable USB para instalar SideStore y guardar el pairing file.'
+    },
+    {
+      showPc: false, head: 'Ajustes + StosVPN', main: 'Modo desarrollador: ON',
+      sub: 'Confiar en Apple ID · StosVPN conectada', bar: '55%',
+      pcStatus: '',
+      caption: 'Paso 2 (solo 1.ª vez): Confía en tu Apple ID, activa Modo de desarrollador, baja StosVPN/WireGuard y vincula SideStore.'
+    },
+    {
+      showPc: false, head: 'Safari → Archivos', main: 'Amunp.ipa (21.4 MB)',
+      sub: 'Guardado en En mi iPhone / Archivos', bar: '72%',
+      pcStatus: '',
+      caption: 'Paso 3: Descarga Amunp.ipa desde esta web en Safari y guárdalo en la app Archivos.'
+    },
+    {
+      showPc: false, head: 'SideStore · My Apps', main: 'AMUNP instalado ✓',
+      sub: 'Firmado sin PC · Listo en pantalla de inicio', bar: '100%',
+      pcStatus: '',
+      caption: 'Paso 4: Enciende Wi-Fi + VPN local, abre SideStore → My Apps → «+» y elige Amunp.ipa.'
+    },
+    {
+      showPc: false, head: 'SideStore · Refresh All', main: 'Renovado: 7 días ✓',
+      sub: 'Tus listas y descargas siguen intactas', bar: '100%',
+      pcStatus: '',
+      caption: 'Paso 5: Cada 4–6 días abre SideStore con Wi-Fi + VPN y toca «Refresh All» para no perder la firma.'
+    }
+  ];
 
   const GUIDES = {
     android: {
@@ -82,6 +131,8 @@
   let activePlatform = detectPlatform();
   const doneSteps = { android: new Set(), windows: new Set(), ios: new Set() };
   let planesAnimPaused = false;
+  let simStep = 0;
+  let simPaused = false;
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function detectPlatform() {
@@ -92,7 +143,20 @@
   }
 
   /* ==================== NAVEGACIÓN ENTRE 3 VISTAS ==================== */
-  function setView(viewName, focusCardId) {
+  function applyPlanOffer(planKey) {
+    const p = PLANS[planKey] || PLANS.individual;
+    const t = document.getElementById('offer-title');
+    const s = document.getElementById('offer-sub');
+    const b = document.getElementById('offer-cta');
+    if (t) t.textContent = p.offerTitle;
+    if (s) s.textContent = p.offerSub;
+    if (b) {
+      b.textContent = p.ctaText;
+      b.dataset.choosePlan = planKey || 'individual';
+    }
+  }
+
+  function setView(viewName, selectedPlanKey) {
     const valid = ['inicio', 'planes', 'descargar'].includes(viewName) ? viewName : 'inicio';
     activeView = valid;
     ['inicio', 'planes', 'descargar'].forEach((v) => {
@@ -109,23 +173,23 @@
     closeDropdown();
     closeMobileNav();
 
-    if (focusCardId) {
+    if (valid === 'planes') {
+      const key = selectedPlanKey || 'individual';
+      applyPlanOffer(key);
       document.querySelectorAll('.plan-card').forEach((c) => c.classList.remove('is-highlighted'));
-      const card = document.getElementById(focusCardId);
-      if (card) {
-        card.classList.add('is-highlighted');
-        setTimeout(() => card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 60);
-        return;
+      if (selectedPlanKey) {
+        document.getElementById(`card-${selectedPlanKey}`)?.classList.add('is-highlighted');
       }
     }
-    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'instant' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    revealVisible();
   }
 
   function routeFromHash() {
     const h = (window.location.hash || '#inicio').toLowerCase();
-    if (h === '#plan-individual') return setView('planes', 'card-individual');
-    if (h === '#plan-duo') return setView('planes', 'card-duo');
-    if (h === '#plan-familiar') return setView('planes', 'card-familiar');
+    if (h === '#plan-individual') return setView('planes', 'individual');
+    if (h === '#plan-duo') return setView('planes', 'duo');
+    if (h === '#plan-familiar') return setView('planes', 'familiar');
     if (h === '#planes' || h === '#tarjetas-planes') return setView('planes');
     if (h === '#descargar' || h === '#guia') return setView('descargar');
     return setView('inicio');
@@ -133,14 +197,17 @@
 
   window.addEventListener('hashchange', routeFromHash);
 
-  /* ==================== DROPDOWN Y MENÚ MÓVIL ==================== */
+  /* ==================== DROPDOWN CON PUENTE Y RETARDO ==================== */
   const dropdown = document.getElementById('plans-dropdown');
   const dropdownBtn = document.getElementById('plans-dropdown-btn');
   const dropdownMenu = document.getElementById('plans-menu');
   const topnav = document.getElementById('topnav');
   const navToggle = document.getElementById('nav-toggle');
+  let hoverOpenedAt = 0;
+  let dropdownCloseTimer = 0;
 
   function closeDropdown() {
+    clearTimeout(dropdownCloseTimer);
     if (!dropdownMenu || !dropdownBtn) return;
     dropdownMenu.hidden = true;
     dropdownBtn.setAttribute('aria-expanded', 'false');
@@ -152,7 +219,6 @@
     navToggle.setAttribute('aria-expanded', 'false');
   }
 
-  let hoverOpenedAt = 0;
   if (dropdownBtn && dropdownMenu) {
     dropdownBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -164,13 +230,17 @@
     if (dropdown) {
       dropdown.addEventListener('mouseenter', () => {
         if (window.innerWidth > 680) {
+          clearTimeout(dropdownCloseTimer);
           if (dropdownMenu.hidden) hoverOpenedAt = Date.now();
           dropdownMenu.hidden = false;
           dropdownBtn.setAttribute('aria-expanded', 'true');
         }
       });
       dropdown.addEventListener('mouseleave', () => {
-        if (window.innerWidth > 680) closeDropdown();
+        if (window.innerWidth > 680) {
+          clearTimeout(dropdownCloseTimer);
+          dropdownCloseTimer = setTimeout(closeDropdown, 280);
+        }
       });
     }
   }
@@ -204,6 +274,24 @@
 
   document.getElementById('scroll-to-plans')?.addEventListener('click', () => {
     document.getElementById('tarjetas-planes')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  /* ==================== SHOWCASE EN VIVO (INICIO) ==================== */
+  function selectShowcase(key) {
+    const info = SHOWCASE[key];
+    if (!info) return;
+    document.getElementById('sc-badge').textContent = info.badge;
+    document.getElementById('sc-title').textContent = info.title;
+    document.getElementById('sc-sub').textContent = info.sub;
+    document.querySelectorAll('.sc-pill').forEach((btn) => {
+      const active = btn.dataset.sc === key;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+  }
+  document.querySelectorAll('.sc-pill').forEach((btn) => {
+    btn.addEventListener('mouseenter', () => selectShowcase(btn.dataset.sc));
+    btn.addEventListener('click', () => selectShowcase(btn.dataset.sc));
   });
 
   /* ==================== PALABRA ROTATIVA EN PLANES ==================== */
@@ -269,6 +357,41 @@
     copyModalText('Mensaje copiado al portapapeles.');
   });
 
+  /* ==================== VIDEO TUTORIAL SIMULADO (IPHONE) ==================== */
+  function renderSimScene(idx) {
+    simStep = ((idx % SIM_SCENES.length) + SIM_SCENES.length) % SIM_SCENES.length;
+    const sc = SIM_SCENES[simStep];
+    document.getElementById('sim-pc')?.classList.toggle('is-hidden', !sc.showPc);
+    document.getElementById('sim-usb')?.classList.toggle('is-hidden', !sc.showPc);
+    const pcStatus = document.getElementById('sim-pc-status');
+    if (pcStatus) pcStatus.textContent = sc.pcStatus;
+    document.getElementById('sim-ios-head').textContent = sc.head;
+    document.getElementById('sim-ios-main').textContent = sc.main;
+    document.getElementById('sim-ios-sub').textContent = sc.sub;
+    document.querySelector('#sim-ios-bar i').style.width = sc.bar;
+    document.getElementById('sim-caption').textContent = sc.caption;
+    document.getElementById('sim-progress-fill').style.width = `${((simStep + 1) / SIM_SCENES.length) * 100}%`;
+    document.querySelectorAll('.sim-tab').forEach((t, i) => t.classList.toggle('is-active', i === simStep));
+  }
+
+  document.querySelectorAll('.sim-tab').forEach((t) => {
+    t.addEventListener('click', () => renderSimScene(Number(t.dataset.simStep) || 0));
+  });
+
+  document.getElementById('sim-play-toggle')?.addEventListener('click', (e) => {
+    simPaused = !simPaused;
+    e.currentTarget.textContent = simPaused ? 'Reproducir' : 'Pausar';
+    e.currentTarget.setAttribute('aria-pressed', String(simPaused));
+  });
+
+  if (!reduceMotion) {
+    setInterval(() => {
+      if (activeView === 'descargar' && activePlatform === 'ios' && !simPaused) {
+        renderSimScene(simStep + 1);
+      }
+    }, 4500);
+  }
+
   /* ==================== DESCARGAS Y GUÍA INTERACTIVA ==================== */
   function renderDownloads() {
     const detectedOs = detectPlatform();
@@ -288,6 +411,9 @@
     if (sName) sName.textContent = GUIDES[activePlatform].label;
     if (sFile) sFile.textContent = `${selected.archivo} · ${selected.tamano}`;
     if (sBtn) sBtn.href = selected.url;
+
+    const simBox = document.getElementById('ios-sim-video');
+    if (simBox) simBox.hidden = activePlatform !== 'ios';
 
     const fVer = document.getElementById('footer-version');
     if (fVer) fVer.textContent = data.version;
@@ -329,6 +455,7 @@
       const toggle = () => {
         if (done.has(idx)) done.delete(idx);
         else done.add(idx);
+        if (activePlatform === 'ios') renderSimScene(idx);
         renderGuide();
       };
       li.addEventListener('click', toggle);
@@ -358,18 +485,41 @@
     });
   });
 
-  document.getElementById('copy-sha-btn')?.addEventListener('click', () => {
-    const detected = detectPlatform();
-    const hash = (data.descargas[detected] && data.descargas[detected].sha256) || '';
-    const btn = document.getElementById('copy-sha-btn');
-    if (!hash || !navigator.clipboard || !btn) return;
-    navigator.clipboard.writeText(hash).then(() => {
-      btn.textContent = 'SHA-256 copiado';
-      setTimeout(() => { btn.textContent = 'Copiar SHA-256'; }, 1800);
-    }).catch(() => {});
+  /* ==================== SCROLL REVEAL ESTILO APPLE ==================== */
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  function revealVisible() {
+    if (reduceMotion || typeof IntersectionObserver !== 'function') {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const vh = window.innerHeight || 900;
+    revealEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.height > 0 && r.top < vh * 0.96) el.classList.add('is-visible');
+    });
+  }
+  if (!reduceMotion && typeof IntersectionObserver === 'function') {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((ent) => {
+        if (ent.isIntersecting) ent.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ==================== ANIMACIONES CANVAS INTERACTIVAS ==================== */
+  let pointerX = 0.5;
+  let pointerY = 0.45;
+  document.getElementById('inicio-hero')?.addEventListener('pointermove', (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      pointerX = (e.clientX - rect.left) / rect.width;
+      pointerY = (e.clientY - rect.top) / rect.height;
+    }
   });
 
-  /* ==================== ANIMACIONES CANVAS POR CÓDIGO ==================== */
   function startCanvasLoops() {
     if (reduceMotion) return;
     let phase = 0;
@@ -377,6 +527,13 @@
     const cInicio = document.getElementById('hero-inicio-canvas');
     const cPlanes = document.getElementById('hero-planes-canvas');
     const cDl = document.getElementById('hero-dl-canvas');
+
+    const sparks = Array.from({ length: 24 }, (_, i) => ({
+      x: ((i * 73) % 100) / 100,
+      y: ((i * 41) % 100) / 100,
+      r: 1.2 + (i % 3) * 0.8,
+      sp: 0.4 + (i % 4) * 0.25
+    }));
 
     function resize(c) {
       if (!c || !c.clientWidth || !c.clientHeight) return null;
@@ -387,14 +544,86 @@
       return c.getContext('2d');
     }
 
-    function drawWaves(ctx, w, h, amp, alpha) {
+    function drawInicioStage(ctx, w, h) {
       ctx.clearRect(0, 0, w, h);
+      const gx = w * (0.35 + pointerX * 0.3);
+      const gy = h * (0.25 + pointerY * 0.3);
+      const grad = ctx.createRadialGradient(gx, gy, 10, gx, gy, Math.max(w, h) * 0.48);
+      grad.addColorStop(0, 'rgba(245, 165, 36, 0.20)');
+      grad.addColorStop(1, 'rgba(245, 165, 36, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 36 columnas de espectro reactivas al cursor
+      const cols = 36;
+      const step = w / cols;
+      for (let i = 0; i < cols; i += 1) {
+        const dist = Math.abs((i + 0.5) / cols - pointerX);
+        const boost = Math.max(0, 1 - dist * 2.4);
+        const bh = 18 + Math.abs(Math.sin(phase * 1.4 + i * 0.38)) * (48 + boost * 64);
+        ctx.fillStyle = `rgba(245, 165, 36, ${0.08 + boost * 0.14})`;
+        ctx.fillRect(i * step + step * 0.3, h - bh, Math.max(2, step * 0.35), bh);
+      }
+
+      // Ondas armónicas
       for (let i = 0; i < 4; i += 1) {
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(245, 165, 36, ${alpha - i * 0.04})`;
+        ctx.strokeStyle = `rgba(245, 165, 36, ${0.24 - i * 0.04})`;
         ctx.lineWidth = 1.6;
         for (let x = 0; x <= w; x += 14) {
-          const y = h * 0.52 + Math.sin(x * 0.008 + phase + i * 1.1) * (amp + i * 12) * Math.cos(x * 0.003 - phase * 0.4);
+          const y = h * 0.46 + Math.sin(x * 0.008 + phase + i * 1.05) * (24 + i * 11 + pointerY * 14);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // Chispas doradas flotantes
+      sparks.forEach((s) => {
+        const sx = ((s.x + phase * 0.015 * s.sp) % 1) * w;
+        const sy = ((s.y - phase * 0.02 * s.sp + 10) % 1) * h;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 196, 86, 0.36)';
+        ctx.fill();
+      });
+    }
+
+    function drawCircleStage(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2;
+      const cy = h / 2;
+      const baseR = Math.min(w, h) * 0.34;
+      const bars = 56;
+      for (let i = 0; i < bars; i += 1) {
+        const a = (i / bars) * Math.PI * 2 + phase * 0.35;
+        const amp = 8 + Math.abs(Math.sin(phase * 2.2 + i * 0.45)) * (Math.min(w, h) * 0.09);
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * baseR, cy + Math.sin(a) * baseR);
+        ctx.lineTo(cx + Math.cos(a) * (baseR + amp), cy + Math.sin(a) * (baseR + amp));
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+      for (let r = 0; r < 3; r += 1) {
+        const rad = Math.min(w, h) * 0.24 + ((phase * 24 + r * 44) % (Math.min(w, h) * 0.22));
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${0.22 - r * 0.05})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
+    function drawDlWaves(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < 3; i += 1) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(245, 165, 36, ${0.18 - i * 0.04})`;
+        ctx.lineWidth = 1.5;
+        for (let x = 0; x <= w; x += 14) {
+          const y = h * 0.54 + Math.sin(x * 0.008 + phase + i * 1.1) * (18 + i * 10);
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
@@ -402,31 +631,17 @@
       }
     }
 
-    function drawCircleStage(ctx, w, h) {
-      ctx.clearRect(0, 0, w, h);
-      const cx = w / 2;
-      const cy = h / 2;
-      for (let r = 0; r < 5; r += 1) {
-        const rad = (Math.min(w, h) * 0.28) + ((phase * 22 + r * 36) % (Math.min(w, h) * 0.22));
-        ctx.beginPath();
-        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${0.22 - r * 0.03})`;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      }
-    }
-
     function frame() {
-      phase += 0.022;
+      phase += 0.024;
       if (activeView === 'inicio') {
         const ctx = resize(cInicio);
-        if (ctx) drawWaves(ctx, cInicio.width, cInicio.height, 26, 0.24);
+        if (ctx) drawInicioStage(ctx, cInicio.width, cInicio.height);
       } else if (activeView === 'planes' && !planesAnimPaused) {
         const ctx = resize(cPlanes);
         if (ctx) drawCircleStage(ctx, cPlanes.width, cPlanes.height);
       } else if (activeView === 'descargar') {
         const ctx = resize(cDl);
-        if (ctx) drawWaves(ctx, cDl.width, cDl.height, 18, 0.16);
+        if (ctx) drawDlWaves(ctx, cDl.width, cDl.height);
       }
       requestAnimationFrame(frame);
     }
@@ -439,6 +654,7 @@
     e.currentTarget.setAttribute('aria-pressed', String(planesAnimPaused));
   });
 
+  renderSimScene(0);
   renderDownloads();
   renderGuide();
   routeFromHash();
