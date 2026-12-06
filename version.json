@@ -1,31 +1,29 @@
 {
-  "version": "2.2.0",
+  "version": "2.2.1",
   "fecha": "2026-12-05",
   "url": "https://dropsneakpe.github.io/amunp-descargas/",
   "notas": [
-    "Tus descubrimientos y Selección rápida te muestran canciones que aún no has escuchado.",
-    "El DJ entiende lo que le pidas, como «música para tomar, cumbia», y te responde por escrito cuando escribes.",
-    "En Tus cifras, cada colaboración suma para todos sus artistas.",
-    "«Estoy en una fiesta» más simple y enlace a nuestro Instagram en Ajustes.",
-    "La app guarda tu código para no volver a pedírtelo, y en Android se actualiza desde dentro."
+    "El botón de actualizar instala la versión de tu equipo: Android y PC se actualizan desde la app; en iPhone te lleva directo a su guía.",
+    "En PC, AMUNP se cierra y se vuelve a abrir sola al actualizarse.",
+    "Incluye todo lo de la 2.2.0: descubrimientos nuevos, DJ que entiende lo que le pidas, colaboraciones en Tus cifras e Instagram en Ajustes."
   ],
   "descargas": {
     "android": {
       "archivo": "Amunp.apk",
       "tamano": "71.8 MB",
-      "sha256": "53b6fa0115833678fcb8152743b3bbbfb8d7c1cd4434180695436f0c59c56719",
+      "sha256": "5c517c38e6b242369a79b15ee12ad379c99d521d6f32f55c8e40800f49a90cab",
       "url": "https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.apk"
     },
     "windows": {
       "archivo": "Amunp-Setup.exe",
       "tamano": "22.0 MB",
-      "sha256": "e63879ad447649a45c525a225ed1997d24f52e54f6a43b227010814571f3635d",
+      "sha256": "147c92baa52ccef4c50def6f51feb8807404dcf51f5c2b1d94ee622f62ac424f",
       "url": "https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp-Setup.exe"
     },
     "ios": {
       "archivo": "Amunp.ipa",
       "tamano": "21.4 MB",
-      "sha256": "7e399ee8d103bec43e8b814d823873bbcd9cd55e3a18f45e81ea5fd9e08eda55",
+      "sha256": "b4c1cbad00a8a97e0b87a022e0afb8d5ac146ae361b35824f91bbff9962c07ac",
       "url": "https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.ipa"
     }
   }
