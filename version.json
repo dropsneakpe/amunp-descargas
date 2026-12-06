@@ -1,9 +1,9 @@
 {
   "version": "2.2.1",
-  "fecha": "2026-12-05",
+  "fecha": "2026-12-06",
   "url": "https://dropsneakpe.github.io/amunp-descargas/",
   "notas": [
-    "iPhone 2.2.2: AMUNP ya no se cierra al darle play a una canción.",
+    "iPhone 2.2.3: versión de prueba que guarda un registro para encontrar por qué se cierra al darle play.",
     "PC 2.2.2: el instalador cierra cualquier AMUNP abierto antes de instalar (arregla el error «DeleteFile código 32»).",
     "El botón de actualizar instala la versión de tu equipo: Android y PC se actualizan desde la app; en iPhone te lleva directo a su guía.",
     "En PC, AMUNP se cierra y se vuelve a abrir sola al actualizarse.",
@@ -26,9 +26,9 @@
     "ios": {
       "archivo": "Amunp.ipa",
       "tamano": "21.4 MB",
-      "sha256": "3e63f6982429bb96a0d7e4213a9e51f69a13b9ea5a92512dd8c67c6d8a804625",
+      "sha256": "abb1745333099504bc3890a8941e8563b1a31f0c7eba396c2f842d2997430ed4",
       "url": "https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.ipa",
-      "version": "2.2.2"
+      "version": "2.2.3"
     }
   }
 }
