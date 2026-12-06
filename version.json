@@ -3,6 +3,7 @@
   "fecha": "2026-12-05",
   "url": "https://dropsneakpe.github.io/amunp-descargas/",
   "notas": [
+    "PC 2.2.2: el instalador cierra cualquier AMUNP abierto antes de instalar (arregla el error «DeleteFile código 32»).",
     "El botón de actualizar instala la versión de tu equipo: Android y PC se actualizan desde la app; en iPhone te lleva directo a su guía.",
     "En PC, AMUNP se cierra y se vuelve a abrir sola al actualizarse.",
     "Incluye todo lo de la 2.2.0: descubrimientos nuevos, DJ que entiende lo que le pidas, colaboraciones en Tus cifras e Instagram en Ajustes."
@@ -17,8 +18,9 @@
     "windows": {
       "archivo": "Amunp-Setup.exe",
       "tamano": "22.0 MB",
-      "sha256": "147c92baa52ccef4c50def6f51feb8807404dcf51f5c2b1d94ee622f62ac424f",
-      "url": "https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp-Setup.exe"
+      "sha256": "fbf7d8375d6e10040e8b536036963f712d126968d38bf8fb155af7bb52f3b04b",
+      "url": "https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp-Setup.exe",
+      "version": "2.2.2"
     },
     "ios": {
       "archivo": "Amunp.ipa",
