@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMUNP · Video 3 · Instalar AMUNP</title>
+<title>AMUNP · Video 3 · Instalar AMUNP con Sideloadly</title>
 <meta name="robots" content="noindex">
 <style>
   :root { --bg: #0a0a0b; --ink: #f5f5f2; --muted: #9a9a95; --amber: #f5a524; --ios-blue: #0a84ff; --ease: cubic-bezier(0.23, 1, 0.32, 1); }
@@ -141,102 +141,6 @@
   .cable { position: absolute; left: calc(100% - 300px); right: 128px; bottom: 66px; height: 5px; background: #ddd; border-radius: 5px; opacity: 0; transition: opacity 300ms ease; }
   .stage.cabled .cable { opacity: 1; }
 
-
-  /* Video 2: la hora queda encima de las pantallas completas */
-  .sbar { position: relative; z-index: 4; }
-
-  /* Video 2: solo iPhone, sin PC */
-  #dev-pc, .cable { display: none; }
-  .stage { grid-template-columns: 1fr; }
-  .phone-hint { display: none; }
-
-  /* Configuración de iOS */
-  .set { position: absolute; inset: 0; background: #f2f2f7; color: #000; padding-top: 44px; }
-  .set .back { color: #0a84ff; padding: 2px 12px; font-size: 12px; height: 18px; }
-  .set h3 { margin: 2px 14px 8px; font-size: 23px; font-weight: 800; }
-  .set h4 { margin: 4px 14px 8px; font-size: 14px; text-align: center; font-weight: 600; }
-  .sec { color: #6d6d72; font-size: 9.5px; text-transform: uppercase; margin: 10px 26px 4px; }
-  .grp { background: #fff; margin: 0 12px; border-radius: 12px; overflow: hidden; }
-  .rw { display: flex; align-items: center; gap: 8px; padding: 8px 11px; font-size: 11.5px; border-bottom: 1px solid #e5e5ea; }
-  .rw:last-child { border-bottom: 0; }
-  .rw .ic2 { width: 20px; height: 20px; border-radius: 5px; flex: none; }
-  .rw .v { margin-left: auto; color: #8e8e93; }
-  .rw .ch { margin-left: auto; }
-  .rw .v + .ch { margin-left: 0; }
-  .rw .ch::after { content: "›"; color: #c4c4c6; margin-left: 6px; font-size: 14px; }
-  .rw.lnk { color: #0a84ff; justify-content: center; }
-  .foot { color: #6d6d72; font-size: 9.5px; margin: 5px 26px 0; line-height: 1.35; }
-  .sw { width: 38px; height: 22px; border-radius: 99px; background: #e5e5ea; position: relative; margin-left: auto; flex: none; transition: background 200ms ease; }
-  .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: transform 200ms var(--ease); }
-  .sw.on { background: #34c759; }
-  .sw.on::after { transform: translateX(16px); }
-  .boot { position: absolute; inset: 0; background: #000; display: grid; place-items: center; color: #fff; font-size: 40px; }
-  .boot div { width: 70px; height: 4px; background: #333; border-radius: 4px; margin-top: 70px; overflow: hidden; position: absolute; top: 55%; }
-  .boot div i { display: block; height: 100%; background: #fff; animation: fill 3s linear both; transform-origin: left; }
-
-  /* SideStore (textos de su código, versión 0.7.0) */
-  .sst { position: absolute; inset: 0; background: #000; color: #fff; padding: 52px 18px 0; }
-  .sst h3 { margin: 18px 0 4px; font-size: 24px; font-weight: 800; }
-  .sst p { margin: 0 0 18px; color: #aaa; }
-  .sst .fl { font-size: 9.5px; color: #8e8e93; letter-spacing: 0.06em; margin: 10px 0 4px; }
-  .sst .fd { background: #1c1c1e; border-radius: 10px; padding: 9px 10px; color: #8e8e93; }
-  .sst .fd.filled { color: #fff; }
-  .sst .sbtn { margin-top: 18px; background: #7d4df3; border-radius: 12px; padding: 11px; text-align: center; font-weight: 700; font-size: 13px; }
-  .sst .why { text-align: center; color: #9b7bff; margin-top: 12px; font-size: 11px; }
-  .how { display: grid; gap: 11px; margin-top: 8px; }
-  .how div b { display: block; font-size: 12.5px; }
-  .how div span { color: #aaa; font-size: 10.5px; }
-  .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; display: grid; grid-template-columns: repeat(4, 1fr); background: #111; border-top: 1px solid #222; font-size: 9px; text-align: center; padding-top: 8px; color: #8e8e93; }
-  .tabs span::before { content: ""; display: block; width: 18px; height: 18px; border-radius: 5px; margin: 0 auto 3px; background: #444; }
-  .tabs .on { color: #9b7bff; }
-  .tabs .on::before { background: #7d4df3; }
-  .myapps-h { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 8px; }
-  .myapps-h b { font-size: 16px; }
-  .chipb { background: #7d4df333; color: #b49bff; border-radius: 99px; padding: 4px 10px; font-weight: 700; font-size: 10px; }
-  .apprw { display: flex; align-items: center; gap: 10px; background: #1c1c1e; border-radius: 14px; padding: 10px; }
-  .apprw .ico3 { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #8b5cf6, #3b0a8a); flex: none; }
-  .apprw .exp { margin-left: auto; text-align: center; font-size: 8.5px; color: #8e8e93; }
-  .apprw .days { display: block; margin-top: 2px; background: #7d4df3; color: #fff; border-radius: 99px; padding: 4px 9px; font-weight: 800; font-size: 10px; }
-
-  .notif { position: absolute; left: 10px; right: 10px; top: 46px; background: #f2f2f7e8; color: #000; border-radius: 16px; padding: 9px 11px; display: flex; gap: 8px; align-items: center; font-size: 10.5px; animation: notifIn 400ms var(--ease) both 600ms; z-index: 3; }
-  .notif i { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #8b5cf6, #3b0a8a); flex: none; }
-  .notif small { margin-left: auto; color: #6d6d72; }
-  @keyframes notifIn { from { opacity: 0; transform: translateY(-14px) scale(0.97); } }
-  @media (prefers-reduced-motion: reduce) { .notif { animation: none; } }
-
-
-  /* Video 3: Safari, Archivos y selector */
-  .saf { position: absolute; inset: 0; background: #fff; color: #111; padding-top: 44px; }
-  .saf .pg { padding: 10px 14px; }
-  .saf .logo { font-weight: 900; font-size: 18px; letter-spacing: 0.04em; }
-  .saf .pills { display: flex; gap: 5px; margin: 12px 0 10px; flex-wrap: wrap; }
-  .saf .pills span { border: 1px solid #ddd; border-radius: 99px; padding: 4px 9px; font-size: 9.5px; }
-  .saf .pills .on { background: #111; color: #fff; border-color: #111; }
-  .saf .dlb { display: block; text-align: center; background: #f5a524; color: #111; font-weight: 800; border-radius: 99px; padding: 10px; margin-top: 10px; }
-  .saf .addr { position: absolute; left: 10px; right: 10px; bottom: 30px; background: #f2f2f7; border-radius: 12px; padding: 8px; text-align: center; font-size: 10.5px; color: #333; box-shadow: 0 2px 10px #0002; }
-  .files { position: absolute; inset: 0; background: #fff; color: #000; padding-top: 44px; }
-  .files .back { color: #0a84ff; padding: 2px 12px; font-size: 12px; height: 18px; }
-  .files h3 { margin: 2px 14px 12px; font-size: 23px; font-weight: 800; }
-  .files .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 14px; font-size: 9.5px; text-align: center; }
-  .files .doc { width: 46px; height: 56px; margin: 0 auto 4px; border-radius: 6px; background: #e9e9ef; border: 1px solid #d5d5db; display: grid; place-items: end center; padding-bottom: 6px; font-weight: 800; font-size: 8px; color: #6d6d72; }
-  .files .doc.ipa { background: #efe9ff; border-color: #cbb8ff; color: #5b2fd6; }
-  .files small { color: #8e8e93; }
-  .files .ftabs { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; display: flex; justify-content: space-around; padding-top: 8px; background: #f9f9f9; border-top: 1px solid #e5e5ea; font-size: 9px; color: #8e8e93; }
-  .files .ftabs .on { color: #0a84ff; }
-  .files .cancel { position: absolute; right: 12px; top: 46px; color: #0a84ff; font-size: 12px; }
-  .navplus { position: absolute; left: 16px; top: 46px; color: #9b7bff; font-size: 24px; line-height: 1; font-weight: 300; }
-  .spin { position: absolute; left: 16px; top: 50px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #9b7bff55; border-top-color: #9b7bff; animation: rot 800ms linear infinite; }
-  @keyframes rot { to { transform: rotate(360deg); } }
-  .navprog { position: absolute; left: 0; right: 0; top: 76px; height: 3px; background: #222; }
-  .navprog i { display: block; height: 100%; background: #9b7bff; transform-origin: left; animation: grow 4s linear both; }
-  @keyframes grow { from { transform: scaleX(0.05); } to { transform: scaleX(0.9); } }
-  .apprw + .apprw { margin-top: 8px; }
-  .apprw .ico3.am { background: linear-gradient(135deg, #f5a524, #b8501c); }
-  .ic.am { background: linear-gradient(135deg, #f5a524, #b8501c); animation: popIn 400ms var(--ease) both; }
-  .tips { text-align: left; margin: 12px auto 0; max-width: 460px; }
-  .tips li { margin: 6px 0; }
-  @media (prefers-reduced-motion: reduce) { .spin, .navprog i { animation: none; } .navprog i { transform: scaleX(0.6); } }
-
   /* Toques */
   .tap { position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; border: 3px solid var(--amber); background: #f5a52433; pointer-events: none; z-index: 20; opacity: 0; }
   .tap.show { animation: tap 1.3s var(--ease) both; }
@@ -277,7 +181,8 @@
     .stage { grid-template-columns: 1fr; min-height: 0; padding: 12px; gap: 14px; }
     .dev.dim { display: none; }
     .cable { display: none; }
-    .screen-pc { font-size: 9px; }
+    .monitor { overflow: hidden; }
+    .screen-pc { width: 640px; aspect-ratio: auto; height: 400px; transform: scale(var(--pck, 0.45)); transform-origin: 0 0; margin: 0 calc(-640px * (1 - var(--pck, 0.45))) calc(-400px * (1 - var(--pck, 0.45))) 0; }
   }
 
   /* Dentro de la web (marco): más compacto, para ver el video y los botones a la vez */
@@ -295,6 +200,8 @@
     .embed .stage:not(:has(.dev.dim)) { gap: 8px; }
     .embed .stage:not(:has(.dev.dim)) .phone { transform: scale(0.3); margin-bottom: -396px; }
     .embed .link code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .embed .card-full > *, .embed .links-all { min-width: 0; }
+    .embed .links-all { grid-template-columns: minmax(0, 1fr); width: 100%; }
     /* Botones justo debajo del video, para no tener que bajar a buscarlos */
     .embed .wrap { display: flex; flex-direction: column; }
     .embed .ctrl { order: 3; margin-top: 8px; }
@@ -309,13 +216,106 @@
     .embed .ctrl button { padding: 7px 13px; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition: none !important; } }
+
+  .sbar { position: relative; z-index: 4; }
+
+  /* Configuración de iOS */
+  .set { position: absolute; inset: 0; background: #f2f2f7; color: #000; padding-top: 44px; }
+  .set .back { color: #0a84ff; padding: 2px 12px; font-size: 12px; height: 18px; }
+  .set h3 { margin: 2px 14px 8px; font-size: 23px; font-weight: 800; }
+  .set h4 { margin: 4px 14px 8px; font-size: 14px; text-align: center; font-weight: 600; }
+  .sec { color: #6d6d72; font-size: 9.5px; text-transform: uppercase; margin: 10px 26px 4px; }
+  .grp { background: #fff; margin: 0 12px; border-radius: 12px; overflow: hidden; }
+  .rw { display: flex; align-items: center; gap: 8px; padding: 8px 11px; font-size: 11.5px; border-bottom: 1px solid #e5e5ea; }
+  .rw:last-child { border-bottom: 0; }
+  .rw .ic2 { width: 20px; height: 20px; border-radius: 5px; flex: none; }
+  .rw .v { margin-left: auto; color: #8e8e93; }
+  .rw .ch { margin-left: auto; }
+  .rw .v + .ch { margin-left: 0; }
+  .rw .ch::after { content: "›"; color: #c4c4c6; margin-left: 6px; font-size: 14px; }
+  .rw.lnk { color: #0a84ff; justify-content: center; }
+  .foot { color: #6d6d72; font-size: 9.5px; margin: 5px 26px 0; line-height: 1.35; }
+  .sw { width: 38px; height: 22px; border-radius: 99px; background: #e5e5ea; position: relative; margin-left: auto; flex: none; transition: background 200ms ease; }
+  .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: transform 200ms var(--ease); }
+  .sw.on { background: #34c759; }
+  .sw.on::after { transform: translateX(16px); }
+  .boot { position: absolute; inset: 0; background: #000; }
+
+  /* Icono de AMUNP (dorado con la «A» negra) y punto azul de app nueva */
+  .ic.am { background: linear-gradient(150deg, #f0c46a, #d9a441); position: relative; display: grid; place-items: center; animation: popIn 400ms var(--ease) both; }
+  .ic.am::before { content: "A"; font: 900 26px/1 "Segoe UI", Arial, sans-serif; color: #141414; }
+  .newdot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #0a84ff; margin-right: 3px; vertical-align: 1px; }
+
+  /* Windows: Configuración → Aplicaciones instaladas */
+  .wset { position: absolute; inset: 0; background: #f3f3f3; color: #1b1b1b; display: grid; grid-template-columns: 30% 1fr; }
+  .wset nav { padding: 12px 10px; font-size: 11px; }
+  .wset nav div { padding: 5px 8px; border-radius: 5px; margin-bottom: 2px; }
+  .wset nav .on { background: #e6e6e6; font-weight: 600; }
+  .wset main { padding: 12px 16px; overflow: hidden; }
+  .wset h2 { margin: 0 0 10px; font-size: 18px; font-weight: 600; }
+  .wsearch { background: #fff; border: 1px solid #ddd; border-radius: 5px; padding: 5px 9px; color: #777; margin-bottom: 9px; }
+  .wapp { display: flex; align-items: center; gap: 9px; background: #fff; border-radius: 6px; padding: 8px 10px; margin-bottom: 4px; position: relative; }
+  .wapp i { width: 22px; height: 22px; border-radius: 5px; background: #ddd; flex: none; }
+  .wapp small { display: block; color: #777; font-size: 9.5px; }
+  .wapp .dots3 { margin-left: auto; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+  .wmenu { position: absolute; right: 8px; top: 30px; background: #fff; border: 1px solid #ddd; border-radius: 7px; box-shadow: 0 8px 20px #0003; padding: 4px; z-index: 3; animation: popIn 200ms var(--ease) both; }
+  .wmenu div { padding: 5px 16px; border-radius: 4px; }
+  .wmenu .on { background: #f0f0f0; }
+
+  /* Ventana «Abrir» de Windows */
+  .fdlg { position: absolute; inset: 22px 40px 44px; background: #fff; color: #1b1b1b; border-radius: 8px; box-shadow: 0 16px 40px #0007; display: flex; flex-direction: column; z-index: 6; animation: popIn 250ms var(--ease) both; font-size: 11px; }
+  .fdlg .fh { padding: 7px 12px; background: #f3f3f3; border-radius: 8px 8px 0 0; }
+  .fdlg .fb { flex: 1; display: grid; grid-template-columns: 30% 1fr; }
+  .fdlg .fb nav { border-right: 1px solid #eee; padding: 8px; }
+  .fdlg .fb nav div { padding: 4px 6px; border-radius: 4px; }
+  .fdlg .fb nav .on { background: #e5f1fb; }
+  .fdlg .fl { padding: 8px; }
+  .fdlg .fl div { padding: 5px 8px; border-radius: 4px; }
+  .fdlg .fl .on { background: #cce8ff; }
+  .fdlg .ff { display: flex; gap: 6px; align-items: center; padding: 8px 12px; border-top: 1px solid #eee; }
+  .fdlg .ff .nm { flex: 1; border: 1px solid #ccc; border-radius: 4px; padding: 4px 7px; }
+  .wbtn { border: 1px solid #ccc; background: #fdfdfd; border-radius: 4px; padding: 4px 14px; }
+  .wbtn.pri { background: #005fb8; border-color: #005fb8; color: #fff; }
+
+  /* Sideloadly (simulación basada en la foto de un usuario) */
+  .sl { position: absolute; inset: 0; background: #fbfbfb; color: #222; display: flex; flex-direction: column; font-size: 11px; }
+  .sl-main { flex: 1; display: grid; grid-template-columns: 34% 1fr; gap: 16px; padding: 18px 20px 10px; align-items: start; }
+  .sl-ipa { aspect-ratio: 1; border: 2px dashed #c9c9c9; border-radius: 14px; display: grid; place-items: center; text-align: center; color: #888; background: #fff; }
+  .sl-ipa .doc { width: 54px; height: 66px; margin: 0 auto 6px; border-radius: 6px; border: 3px solid #333; display: grid; place-items: end center; padding-bottom: 6px; font-weight: 800; color: #fff; background: linear-gradient(#fff 55%, #333 55%); font-size: 12px; }
+  .sl-ipa.filled { border-style: solid; border-color: #d9a441; color: #222; }
+  .sl-ipa .amico { width: 64px; height: 64px; border-radius: 15px; margin: 0 auto 6px; background: linear-gradient(150deg, #f0c46a, #d9a441); display: grid; place-items: center; font: 900 34px/1 "Segoe UI", Arial, sans-serif; color: #141414; }
+  .sl-f { margin-bottom: 9px; }
+  .sl-f label { display: block; color: #666; font-size: 10px; margin-bottom: 3px; }
+  .sl-in { border: 1px solid #ccc; border-radius: 6px; padding: 6px 8px; background: #fff; min-height: 27px; display: flex; justify-content: space-between; }
+  .sl-in.ph { color: #999; }
+  .sl-adv { color: #1a73e8; margin: 2px 0 10px; }
+  .sl-start { display: inline-block; padding: 7px 26px; border-radius: 6px; background: #1a73e8; color: #fff; font-weight: 700; }
+  .sl-start.off { background: #d6d6d6; color: #9a9a9a; }
+  .sl-warn { margin-top: 8px; color: #b45309; font-size: 10px; }
+  .sl-log { border-top: 1px solid #e5e5e5; padding: 7px 20px; color: #555; display: flex; align-items: center; gap: 8px; }
+  .sl-log .bar2 { flex: 1; height: 5px; border-radius: 5px; background: #e5e5e5; overflow: hidden; }
+  .sl-log .bar2 i { display: block; height: 100%; background: #1a73e8; transform-origin: left; animation: fill 4s linear both; }
+  .sl-log b.ok { color: #188038; }
+  .sl-dlg { position: absolute; inset: 0; background: #0005; display: grid; place-items: center; z-index: 6; animation: fadeIn 200ms ease both; }
+  .sl-dlg > div { width: 60%; background: #fff; border-radius: 8px; box-shadow: 0 16px 40px #0006; padding: 12px 14px; animation: popIn 250ms var(--ease) both; }
+  .sl-dlg h4 { margin: 0 0 6px; font-size: 12px; }
+  .sl-dlg .sl-in { margin-bottom: 9px; }
+  .sl-dlg .r { text-align: right; }
+  .sl-site { padding: 22px 26px; }
+  .sl-site h2 { margin: 0 0 4px; font-size: 22px; }
+  .sl-site p { margin: 0 0 12px; color: #555; }
+  .sl-site .os { display: inline-block; margin-right: 6px; padding: 7px 14px; border-radius: 99px; background: #eee; }
+  .sl-site .os.pri { background: #1a73e8; color: #fff; }
+  .reboot { position: absolute; inset: 0; background: #0b1a2e; color: #fff; display: grid; place-items: center; font-size: 15px; }
+  .reboot .spin { width: 26px; height: 26px; margin: 0 auto 10px; }
+  .tip-box { margin-top: 14px; text-align: left; max-width: 520px; background: #ffffff10; border: 1px solid #ffffff22; border-radius: 12px; padding: 10px 14px; }
 </style>
 <script>try { if (window.self !== window.top) document.documentElement.classList.add('embed'); } catch (e) { document.documentElement.classList.add('embed'); }</script>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>Video 3 de 4 · Instalar AMUNP en el iPhone</h1>
+    <h1>Video 3 de 4 · Instalar AMUNP con Sideloadly</h1>
     <span class="sim-flag">Simulación · tu pantalla puede verse un poco distinta</span>
   </div>
 
@@ -349,237 +349,181 @@
 <script>
 (function () {
   'use strict';
-  const EMAIL = 'ana.ejemplo@icloud.com';
-  const DEV = 'iPhone de Ana';
-  const IOS = '27.2.1';
-  const time = '10:41';
-  const LINKS = { ipa: 'https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.ipa', vpn: 'https://apps.apple.com/app/localdevvpn/id6755608044', itunes: 'https://www.apple.com/itunes/download/win64', iloader: 'https://github.com/nab138/iloader/releases/latest/download/iloader-windows-x64.msi' };
 
-  /* ---------- Piezas de pantalla ---------- */
+  const EMAIL = 'ana.ejemplo@gmail.com';
+  const DEV = 'iPhone de Ana';
+  const MODEL = 'iPhone 14 (26.0.1)';
+  const time = '10:41';
+  const LINKS = {
+    itunes: 'https://www.apple.com/itunes/download/win64',
+    icloud: 'https://updates.cdn-apple.com/2020/windows/001-39935-20200911-1A70AA56-F448-11EA-8CC0-99D41950005E/iCloudSetup.exe',
+    sideloadly: 'https://sideloadly.io',
+    ipa: 'https://github.com/dropsneakpe/amunp-descargas/releases/latest/download/Amunp.ipa'
+  };
+
+  /* ---------- iPhone ---------- */
   const sbar = (dark) => `<div class="island"></div><div class="sbar" style="color:${dark ? '#fff' : '#000'}"><span>${time}</span><span>▮▮▮ ◠ ▭</span></div>`;
   const phone = (body, { light = false, extra = '' } = {}) =>
     `${sbar(!light)}<div class="ph-body ${light ? 'light' : ''}" style="${light ? 'top:0;padding-top:48px' : ''}">${body}</div>${extra}`;
-
-  const appStore = (got) => phone(`
-    <div style="font-size:24px;font-weight:800;margin:6px 0 0">Buscar</div>
-    <div class="search">🔍 LocalDevVPN</div>
-    <div class="app-row">
-      <div class="app-ico ico-vpn">VPN</div>
-      <div style="flex:1"><b>LocalDevVPN</b></div>
-      <span class="get" data-tap="get">${got ? 'Abrir' : 'Obtener'}</span>
-    </div>`, { light: true });
-
-  const vpn = (on, { alert = '' } = {}) => phone(`
-    <div class="gear">⚙</div>
-    <div class="vpn-title">LocalDevVPN</div>
-    <div class="card">
-      <h5>Estado actual</h5>
-      <div class="stat"><div class="globe ${on ? 'on' : ''}">${on ? '◉' : '⊘'}</div><b>${on ? 'Conectado' : 'Desconectado'}</b></div>
-      <div class="hint">ⓘ ${on ? 'Túnel local activo' : 'Toca conectar para crear el túnel'}</div>
-    </div>
-    <div class="card">
-      <h5 style="margin:0">Conexión</h5>
-      <small style="color:#8e8e93">Inicia o detén el túnel local seguro.</small>
-      <div class="conn-btn ${on ? 'off' : ''}" data-tap="connect">${on ? 'Desconectar' : 'Conectar'}</div>
-      <div class="row2"><div>Conexión automática al iniciar<small>Recupera tu último estado automáticamente.</small></div><div class="tog"></div></div>
-    </div>`, { extra: alert });
-
   const iosAlert = (title, text, left, right, tapRight = true, light = false) =>
     `<div class="alert-back"><div class="alert ${light ? 'lt' : ''}"><h6>${title}</h6><p>${text}</p>
       <div class="btns"><span ${tapRight ? '' : 'data-tap="alert"'}>${left}</span><span class="b" ${tapRight ? 'data-tap="alert"' : ''}>${right}</span></div></div></div>`;
-
   const passcode = (n) => phone(`<div class="pass"><div style="font-size:15px">Ingresa el código del iPhone</div>
     <div class="dots">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i < n ? 'f' : ''}"></i>`).join('')}</div>
     <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<span ${k === 5 ? 'data-tap="key"' : ''}>${k}</span>`).join('')}<span style="background:none"></span><span>0</span></div></div>`);
-
-  const homeScreen = (withSS) => `${sbar(true)}<div class="home"><div class="grid">
+  const homeScreen = ({ am = false, fresh = true, extra = '' } = {}) => `${sbar(true)}<div class="home"><div class="grid">
       <div><div class="ic"></div>Fotos</div><div><div class="ic"></div>Cámara</div><div><div class="ic as"></div>App Store</div><div><div class="ic"></div>Configuración</div>
-      <div><div class="ic"></div>Safari</div><div><div class="ic vp"></div>LocalDevVPN</div>${withSS ? '<div data-tap="ssicon"><div class="ic ss"></div>SideStore</div>' : ''}
-    </div></div>`;
+      <div><div class="ic"></div>Safari</div><div><div class="ic"></div>Archivos</div>${am ? `<div data-tap="amicon"><div class="ic am"></div>${fresh ? '<span class="newdot"></span>' : ''}AMUNP</div>` : ''}
+    </div></div>${extra}`;
+  const lockedPhone = (msg) => `${sbar(true)}<div class="home" style="background:linear-gradient(160deg,#1d2b5a,#4a2a5a)"><div style="text-align:center;padding-top:80px"><div style="font-size:54px;font-weight:200">${time}</div><div>sábado, 6 de diciembre</div>${msg || ''}</div></div>`;
+  const codeAlert = (code) => homeScreen() + `<div class="alert-back"><div class="alert lt"><h6>Código de verificación del Apple ID</h6><div class="big-code">${code}</div><div class="btns"><span class="b">OK</span></div></div></div>`;
 
-  const lockedPhone = (msg) => `${sbar(true)}<div class="home" style="background:linear-gradient(160deg,#1d2b5a,#4a2a5a)"><div style="text-align:center;padding-top:80px"><div style="font-size:54px;font-weight:200">${time}</div><div>jueves, 4 de diciembre</div>${msg || ''}</div></div>`;
-
-  /* PC */
-  const desktop = (inner = '') => `${inner}<div class="taskbar"><i></i><i></i><i></i><i></i></div>`;
-  const browser = (url, page, bubble = '') => desktop(`<div class="win"><div class="win-bar"><span>◀ ▶ ⟳</span><span class="addr">🔒 ${url}</span><b>—▢✕</b></div><div class="win-body">${page}${bubble}</div></div>`);
-  const bubble = (file, size, tapOpen) => `<div class="dl-bubble"><strong>Descargas</strong>${file}<br><small style="color:#777">${size}</small><div class="bar"><i></i></div><span class="open" ${tapOpen ? 'data-tap="open"' : ''}>Abrir archivo</span></div>`;
-
-  const iloader = ({ email = '', pass = 0, typing = '', logged = false, devSel = false, modal = '', toast = '' } = {}) => desktop(`
-    <div class="win" style="inset:10px 14px 38px"><div class="win-bar" style="background:#0f0f11;color:#ccc"><span>iloader</span><span class="sp"></span><b style="color:#888">—▢✕</b></div>
-    <div class="win-body"><div class="il">
-      <div class="il-head"><div class="il-logo"></div><div><h3>iloader</h3><small>Sideloading Companion</small></div><span class="pill">Versión 2.4.3</span><span class="sp"></span><span class="tb">❤️ Donate</span><span class="tb">GitHub</span></div>
-      <div class="il-body">
-        <div>
-          <p class="lbl">Cuenta</p>
-          <div class="panel"><h4>Apple ID</h4>
-            ${logged
-              ? `<div class="ok-card"><small>Conectado como</small>${EMAIL}</div><span class="ib">Cerrar sesión</span>`
-              : `<div class="in ${email ? 'filled' : ''} ${typing === 'email' ? 'typing' : ''}" data-tap="email">${email || 'Correo electrónico de Apple ID...'}</div>
-                 <div class="in ${pass ? 'filled' : ''} ${typing === 'pass' ? 'typing' : ''}" data-tap="pass">${pass ? '•'.repeat(pass) : 'Contraseña de Apple ID...'}</div>
-                 <div class="chk"><i></i>Guardar credenciales</div>
-                 <span class="ib pri" data-tap="login">Iniciar sesión</span>`}
-          </div>
-          <p class="lbl">Administración</p>
-          <div class="list"><div class="ib">Administrar archivo de emparejamiento <span>Ctrl+P</span></div><div class="ib">Actualizar dispositivos <span>Ctrl+R</span></div><div class="ib">Certificados <span>Ctrl+Shift+C</span></div><div class="ib">App IDs <span>Ctrl+Shift+A</span></div></div>
-        </div>
-        <div>
-          <p class="lbl">Dispositivos <span>${devSel ? `Activo: ${DEV} (${IOS})` : 'Seleccionar un dispositivo'}</span></p>
-          <div class="panel"><h4>iDevice</h4>
-            <div class="devcard ${devSel ? 'active' : ''}" data-tap="device"><div>${DEV}<small>USB</small></div>${devSel ? '<span class="sel-pill">Seleccionado</span>' : ''}</div>
-            <span class="ib">Actualizar</span>
-          </div>
-          <p class="lbl">Instaladores <span>Elige una compilación</span></p>
-          <div class="panel"><span class="ib" data-tap="stable">SideStore (Estable)</span><span class="ib">SideStore (Nocturno)</span><span class="ib">LiveContainer + SideStore (Estable)</span><span class="ib">LiveContainer + SideStore (Nocturno)</span><span class="ib">Importar IPA</span></div>
-          <p class="lbl">Configuración</p>
-          <div class="panel" style="color:#8e8e93">Servidor Anisette: …</div>
-        </div>
-      </div>
-      ${modal}${toast}
-    </div></div></div>`);
-
-  const opModal = (states, done) => `<div class="modal-back"><div class="modal">
-      <h4>${done ? '¡SideStore instalado!' : 'Instalando SideStore'}</h4><p>${done ? 'Operación completada' : 'Por favor espera...'}</p>
-      ${['Descargar SideStore', 'Firmar e instalar SideStore', 'Colocar archivo de emparejamiento'].map((s, i) => `<div class="step"><i class="st ${states[i]}"></i>${s}</div>`).join('')}
-      ${done ? '<p style="margin:8px 0 0;color:#30d158">Abre SideStore y actualízalo para completar la instalación.</p>' : ''}
-    </div></div>`;
-
-  const card = (html) => `<div class="card-full">${html}</div>`;
-
-
-  /* ---------- Piezas del video 2 ---------- */
-  const DEVNAME = `Apple Development: ${EMAIL}`;
   const settings = (inner, { back = '', title = '', big = '' } = {}) =>
     `${sbar(false)}<div class="set">${back ? `<div class="back">‹ ${back}</div>` : '<div class="back"></div>'}${big ? `<h3>${big}</h3>` : ''}${title ? `<h4>${title}</h4>` : ''}${inner}</div>`;
   const rw = (txt, { v = '', ch = true, ic = '', tap = '', cls = '' } = {}) =>
     `<div class="rw ${cls}" ${tap ? `data-tap="${tap}"` : ''}>${ic ? `<span class="ic2" style="background:${ic}"></span>` : ''}<span>${txt}</span>${v ? `<span class="v">${v}</span>` : ''}${ch ? '<span class="ch"></span>' : ''}</div>`;
-
+  const DEVNAME = `Apple Development: ${EMAIL}`;
   const sGeneral = () => settings(`<div class="grp">${rw('Información')}${rw('Actualización de software')}</div>
       <div class="sec"> </div><div class="grp">${rw('AirDrop')}${rw('AirPlay y Continuidad')}</div>
       <div class="sec"> </div><div class="grp">${rw('Fecha y hora')}${rw('Teclado')}${rw('Idioma y región')}</div>
       <div class="sec"> </div><div class="grp">${rw('Admón. de dispositivos y VPN', { tap: 'mgmt' })}</div>
       <div class="sec"> </div><div class="grp">${rw('Transferir o restablecer el iPhone')}</div>`, { back: 'Configuración', big: 'General' });
-
-  const sMgmt = () => settings(`<div class="sec">VPN</div><div class="grp">${rw('VPN', { v: 'Conectado' })}</div>
-      <div class="sec">App del desarrollador</div><div class="grp">${rw(DEVNAME, { tap: 'dev' })}</div>`, { back: 'General', title: 'Admón. de dispositivos y VPN' });
-
-  const sDev = (alert = '') => settings(`<div class="foot" style="margin-top:14px">Las apps del desarrollador “${DEVNAME}” no son de confianza en este iPhone y no se abrirán hasta que confíes en el desarrollador.</div>
-      <div class="sec"> </div><div class="grp">${rw(`Confiar en “${DEVNAME}”`, { ch: false, cls: 'lnk', tap: 'trust' })}</div>
-      <div class="sec">Apps de “${DEVNAME}”</div><div class="grp">${rw('SideStore', { ch: false, ic: 'linear-gradient(135deg,#8b5cf6,#3b0a8a)' })}</div>`, { back: 'Atrás', title: DEVNAME.length > 30 ? 'Apple Development' : DEVNAME }) + alert;
-
+  const sMgmt = () => settings(`<div class="sec">App del desarrollador</div><div class="grp">${rw(DEVNAME, { tap: 'dev' })}</div>`, { back: 'General', title: 'Admón. de dispositivos y VPN' });
+  const sDev = (alert = '', trusted = false) => settings(`${trusted
+      ? `<div class="foot" style="margin-top:14px">Las apps del desarrollador “${DEVNAME}” son de confianza en este iPhone.</div>`
+      : `<div class="foot" style="margin-top:14px">Las apps del desarrollador “${DEVNAME}” no son de confianza en este iPhone y no se abrirán hasta que confíes en el desarrollador.</div>
+      <div class="sec"> </div><div class="grp">${rw(`Confiar en “${DEVNAME}”`, { ch: false, cls: 'lnk', tap: 'trust' })}</div>`}
+      <div class="sec">Apps de “${DEVNAME}”</div><div class="grp">${rw('AMUNP', { ch: false, ic: 'linear-gradient(150deg,#f0c46a,#d9a441)' })}</div>`, { back: 'Atrás', title: 'Apple Development' }) + alert;
   const sPrivacy = () => settings(`<div class="grp">${rw('Servicios de localización')}${rw('Rastreo')}</div>
       <div class="sec" style="margin-top:60px">· · ·</div>
       <div class="sec">Seguridad</div><div class="grp">${rw('Modo de desarrollador', { tap: 'devmode', v: 'Desactivado' })}${rw('Modo de aislamiento', { v: 'Desactivado' })}</div>`, { back: 'Configuración', big: 'Privacidad y seguridad' });
-
   const sDevMode = (on, alert = '') => settings(`<div class="grp" style="margin-top:14px"><div class="rw" data-tap="toggle"><span>Modo de desarrollador</span><span class="sw ${on ? 'on' : ''}"></span></div></div>
       <div class="foot">Si activas el Modo de desarrollador, se reduce la seguridad de tu iPhone.</div>`, { back: 'Privacidad y seguridad', title: 'Modo de desarrollador' }) + alert;
 
-  const boot = () => `<div class="boot"></div>`;
+  /* ---------- PC ---------- */
+  const desktop = (inner = '') => `${inner}<div class="taskbar"><i></i><i></i><i></i><i></i></div>`;
+  const browser = (url, page, bubble = '') => desktop(`<div class="win"><div class="win-bar"><span>◀ ▶ ⟳</span><span class="addr">🔒 ${url}</span><b>—▢✕</b></div><div class="win-body">${page}${bubble}</div></div>`);
+  const bubble = (file, size, tapOpen) => `<div class="dl-bubble"><strong>Descargas</strong>${file}<br><small style="color:#777">${size}</small><div class="bar"><i></i></div><span class="open" ${tapOpen ? 'data-tap="open"' : ''}>Abrir archivo</span></div>`;
+  const winApp = (title, inner) => desktop(`<div class="win"><div class="win-bar"><span>${title}</span><span class="sp"></span><b>—▢✕</b></div><div class="win-body">${inner}</div></div>`);
 
-  const ssLogin = (email = '', pass = 0, typing = '') => `${sbar(true)}<div class="sst">
-      <h3>Welcome to SideStore.</h3><p>Sign in with your Apple ID to get started.</p>
-      <div class="fl">APPLE ID</div><div class="fd ${email ? 'filled' : ''} ${typing === 'e' ? 'typing' : ''}" data-tap="ssemail">${email || 'name@email.com'}</div>
-      <div class="fl">PASSWORD</div><div class="fd ${pass ? 'filled' : ''} ${typing === 'p' ? 'typing' : ''}">${pass ? '•'.repeat(pass) : '••••••••'}</div>
-      <div class="sbtn" data-tap="signin">Sign in</div><div class="why">Why do we need this?</div></div>`;
+  const winSettings = ({ menu = false } = {}) => winApp('Configuración', `<div class="wset">
+      <nav><div>Sistema</div><div>Bluetooth y dispositivos</div><div>Red e Internet</div><div class="on">Aplicaciones</div><div>Cuentas</div></nav>
+      <main><h2>Aplicaciones › Aplicaciones instaladas</h2><div class="wsearch">🔍 iTunes</div>
+        <div class="wapp"><i style="background:linear-gradient(135deg,#fc5c7d,#6a82fb)"></i><div>iTunes<small>Apple Inc. · Microsoft Store</small></div><span class="dots3" data-tap="dots">⋯</span>
+          ${menu ? '<div class="wmenu"><div>Opciones avanzadas</div><div>Mover</div><div class="on" data-tap="uninstall">Desinstalar</div></div>' : ''}</div>
+      </main></div>`);
 
-  const ssHow = () => `${sbar(true)}<div class="sst"><h3 style="text-align:center">How it works</h3>
-      <div class="how"><div><b>Launch SideStore</b><span>Leave SideStore running in the background on your idevice.</span></div>
-      <div><b>Connect to Wi-Fi and VPN</b><span>Enable LocalDevVPN and use Sidestore on the go.</span></div>
-      <div><b>Download Apps</b><span>Browse and download apps directly from SideStore.</span></div>
-      <div><b>Apps Refresh Automatically</b><span>Apps are refreshed in the background while you are on SideStore VPN!</span></div></div>
-      <div class="sbtn" data-tap="gotit">Got it</div></div>`;
+  const reboot = () => desktop(`<div class="reboot"><div style="text-align:center"><div class="spin"></div>Reiniciando</div></div>`);
 
-  const ssTabs = (on) => `<div class="tabs">${['News', 'Browse', 'My Apps', 'Settings'].map((t) => `<span class="${t === on ? 'on' : ''}" ${t === 'My Apps' ? 'data-tap="tabmy"' : ''}>${t}</span>`).join('')}</div>`;
-  const ssNews = () => `${sbar(true)}<div class="sst"><h3>News</h3><div class="card" style="height:120px"></div><div class="card" style="height:90px"></div>${ssTabs('News')}</div>`;
-  const ssMyApps = (alert = '') => `${sbar(true)}<div class="sst"><h3>My Apps</h3>
-      <div class="myapps-h"><b>Active</b><span class="chipb">Refresh All</span></div>
-      <div class="apprw"><div class="ico3"></div><div><b>SideStore</b><br><small style="color:#8e8e93">SideStore Team</small></div>
-        <div class="exp">Expires in<span class="days" data-tap="days">7 DAYS</span></div></div>
-      ${ssTabs('My Apps')}</div>${alert}`;
+  const fileDlg = (sel) => `<div class="fdlg"><div class="fh">Abrir</div><div class="fb">
+      <nav><div>Escritorio</div><div class="on">Descargas</div><div>Documentos</div></nav>
+      <div class="fl"><div>iCloudSetup.exe</div><div>iTunes64Setup.exe</div><div class="${sel ? 'on' : ''}" data-tap="ipafile">Amunp.ipa</div><div>Sideloadly_Setup.exe</div></div></div>
+      <div class="ff">Nombre: <span class="nm">${sel ? 'Amunp.ipa' : ''}</span><span class="wbtn pri" data-tap="openbtn">Abrir</span><span class="wbtn">Cancelar</span></div></div>`;
 
+  /* Sideloadly: cuadro «IPA» a la izquierda; iDevice, Apple account y Start a la derecha */
+  const sideloadly = ({ ipa = false, email = '', typing = false, dev = true, status = '', progress = false, done = false, dlg = '', warn = false } = {}) => winApp('Sideloadly', `<div class="sl">
+      <div class="sl-main">
+        <div class="sl-ipa ${ipa ? 'filled' : ''}" data-tap="ipa">${ipa ? '<div><div class="amico">A</div><b>AMUNP</b><br><small>Amunp.ipa</small></div>' : '<div><div class="doc">IPA</div>Haz clic o arrastra<br>el archivo aquí</div>'}</div>
+        <div>
+          <div class="sl-f"><label>iDevice</label><div class="sl-in ${dev ? '' : 'ph'}">${dev ? MODEL : 'No se detecta ningún dispositivo'}<span>▾</span></div></div>
+          <div class="sl-f"><label>Apple account</label><div class="sl-in ${email ? '' : 'ph'} ${typing ? 'typing' : ''}" data-tap="email">${email || 'tu correo de Apple'}<span>▾</span></div></div>
+          <div class="sl-adv">Advanced options</div>
+          <span class="sl-start ${ipa && email && dev && !progress ? '' : 'off'}" data-tap="start">Start</span>
+          ${warn ? '<div class="sl-warn">⚠ Start está gris: falta cargar el archivo .ipa</div>' : ''}
+        </div>
+      </div>
+      <div class="sl-log">${done ? '<b class="ok">✓ Done.</b>' : progress ? `<span>${status}</span><div class="bar2"><i></i></div>` : `<span>${status || 'Listo'}</span>`}</div>
+      ${dlg}</div>`);
+  const slDlg = (title, value, btn = 'OK') => `<div class="sl-dlg"><div><h4>${title}</h4><div class="sl-in">${value}</div><div class="r"><span class="wbtn pri" data-tap="dlgok">${btn}</span></div></div></div>`;
 
-  /* ---------- Piezas del video 3 ---------- */
-  const WEB = 'dropsneakpe.github.io';
-  const safari = (alert = '') => `${sbar(false)}<div class="saf"><div class="pg">
-      <div class="logo">AMUNP</div><div style="font-size:15px;font-weight:800;margin-top:12px">Descargar</div>
-      <div class="pills"><span>Android (.apk)</span><span class="on">iPhone (.ipa)</span><span>…</span></div>
-      <div style="font-size:10.5px;color:#555">Amunp.ipa · para instalar con SideStore</div>
-      <span class="dlb" data-tap="dlbtn">Descargar instalador</span></div>
-      <div class="addr">🔒 ${WEB}</div></div>${alert}`;
+  const card = (html) => `<div class="card-full">${html}</div>`;
+  const linkRow = (u) => `<div class="link"><code>${u}</code><button type="button" data-copy="${u}">Copiar</button></div>`;
 
-  const filesApp = (picker) => `${sbar(false)}<div class="files">
-      ${picker ? '<div class="cancel">Cancelar</div>' : ''}<div class="back">‹ ${picker ? 'Explorar' : 'iCloud Drive'}</div><h3>Descargas</h3>
-      <div class="grid3"><div data-tap="ipa"><div class="doc ipa">IPA</div>Amunp.ipa<br><small>hoy</small></div>
-        <div><div class="doc">PDF</div>Documento<br><small>ayer</small></div><div><div class="doc">ZIP</div>Archivo<br><small>lun</small></div></div>
-      <div class="ftabs"><span>Recientes</span><span>Compartido</span><span class="on">Explorar</span></div></div>`;
-
-  const amRow = () => `<div class="apprw"><div class="ico3 am"></div><div><b>AMUNP</b><br><small style="color:#8e8e93">Amunp</small></div>
-        <div class="exp">Expires in<span class="days">7 DAYS</span></div></div>`;
-  const ssMy3 = ({ plusTap = false, busy = false, withAm = false } = {}) => `${sbar(true)}<div class="sst">
-      ${busy ? '<span class="spin"></span><div class="navprog"><i></i></div>' : `<span class="navplus" ${plusTap ? 'data-tap="plus"' : ''}>+</span>`}
-      <h3>My Apps</h3>
-      <div class="myapps-h"><b>Active</b><span class="chipb">Refresh All</span></div>
-      ${withAm ? amRow() : ''}
-      <div class="apprw"><div class="ico3"></div><div><b>SideStore</b><br><small style="color:#8e8e93">SideStore Team</small></div>
-        <div class="exp">Expires in<span class="days">7 DAYS</span></div></div>
-      ${ssTabs('My Apps')}</div>`;
-
-  const homeAm = () => `${sbar(true)}<div class="home"><div class="grid">
-      <div><div class="ic"></div>Fotos</div><div><div class="ic"></div>Cámara</div><div><div class="ic as"></div>App Store</div><div><div class="ic"></div>Configuración</div>
-      <div><div class="ic"></div>Safari</div><div><div class="ic vp"></div>LocalDevVPN</div><div><div class="ic ss" style="animation:none"></div>SideStore</div><div data-tap="amicon"><div class="ic am"></div>AMUNP</div>
-    </div></div>`;
-
-  /* ---------- Escenas ---------- */
   const S = [
-    { full: card(`<div class="k">VIDEO 3 DE 4 · SIN PC</div><h2>Instalar AMUNP en el iPhone</h2>
-        <p>Antes de empezar:</p>
-        <ul><li>Terminaste el <b>video 2</b></li><li><b>Wi-Fi</b> encendido (no sirve solo con datos)</li><li>Usa <b>Safari</b></li></ul>
-        <p style="margin-top:10px;color:#bbb">Con un Apple ID gratis puedes tener hasta 3 apps a la vez. SideStore cuenta como una.</p>`),
-      t: 'Qué haremos', s: 'Unos 3 minutos, todo desde el iPhone.', dur: 7000 },
+    { full: card(`<div class="k">VIDEO 3 DE 4 · CON LA COMPUTADORA</div><h2>Instalar AMUNP con Sideloadly</h2>
+        <ul><li>El iPhone conectado con el cable y desbloqueado</li><li>Amunp.ipa en la carpeta Descargas de la PC (video 1)</li><li>Tu correo y contraseña de Apple</li></ul>`),
+      t: 'Qué haremos', s: 'Unos 5 minutos.', dur: 6500 },
 
-    { focus: 'ph', ph: () => safari(), tap: 'dlbtn', link: LINKS.ipa,
-      t: 'Abre la web de AMUNP en Safari', s: 'En «Descargar», elige «iPhone (.ipa)» y toca «Descargar instalador».',
-      n: 'También puedes copiar este enlace y pegarlo en Safari.', dur: 7000 },
+    { focus: 'pc', cable: true, pc: () => sideloadly({ warn: true }),
+      t: 'Abre Sideloadly', s: 'Arriba, en «iDevice», debe salir tu iPhone.',
+      n: 'Si dice que no hay dispositivo: desbloquea el iPhone o prueba otro cable o puerto USB.', dur: 7000 },
 
-    { focus: 'ph', ph: () => safari(iosAlert('¿Quieres descargar “Amunp.ipa”?', '', 'Ver', 'Descargar', true, true)), tap: 'alert',
-      t: 'Toca «Descargar»', s: 'Espera a que termine. Verás una flecha de descarga en la barra de Safari.',
-      n: 'El texto del aviso puede variar un poco.', dur: 6000 },
+    { focus: 'pc', cable: true, pc: () => sideloadly({ warn: true }), tap: 'ipa',
+      t: 'Haz clic en el cuadro «IPA»', s: 'Es el cuadro grande de la izquierda.',
+      n: 'Importante: si no cargas el archivo, el botón «Start» queda gris y no se puede presionar.', dur: 7000 },
 
-    { focus: 'ph', ph: () => filesApp(false),
-      t: 'Comprueba que está en Archivos', s: 'Abre la app Archivos → Descargas. Debe estar «Amunp.ipa».',
-      n: 'Si no lo ves, búscalo en «Recientes».', dur: 6000 },
+    { focus: 'pc', cable: true, pc: () => sideloadly({ warn: true }) + fileDlg(false), tap: 'ipafile',
+      t: 'Elige Amunp.ipa', s: 'En la ventana «Abrir», entra a Descargas y selecciona Amunp.ipa.',
+      n: 'Puede llamarse «Amunp (1).ipa»: sirve igual. También puedes arrastrar el archivo al cuadro.', dur: 7000 },
 
-    { focus: 'ph', ph: () => vpn(true),
-      t: 'Abre LocalDevVPN', s: 'Debe decir «Conectado». Si dice «Desconectado», toca «Conectar».', dur: 5500 },
+    { focus: 'pc', cable: true, pc: () => sideloadly({ warn: true }) + fileDlg(true), tap: 'openbtn',
+      t: 'Haz clic en «Abrir»', s: 'El archivo se carga en Sideloadly.', dur: 4500 },
 
-    { focus: 'ph', ph: () => ssMy3({ plusTap: true }), tap: 'plus',
-      t: 'Abre SideStore → My Apps y toca «+»', s: 'El «+» está arriba a la izquierda.', dur: 6000 },
+    { focus: 'pc', cable: true, pc: () => sideloadly({ ipa: true, typing: true, email: EMAIL }), tap: 'email',
+      t: 'Escribe tu correo de Apple', s: 'En «Apple account». Revisa que termine en .com.',
+      n: 'Ya no dice «IPA»: ahora ves AMUNP en el cuadro.', dur: 6500 },
 
-    { focus: 'ph', ph: () => filesApp(true), tap: 'ipa',
-      t: 'Elige «Amunp.ipa»', s: 'Se abre el selector de archivos. Entra en Descargas y toca Amunp.ipa.', dur: 6000 },
+    { focus: 'pc', cable: true, pc: () => sideloadly({ ipa: true, email: EMAIL }), tap: 'start',
+      t: 'Haz clic en «Start»', s: 'Ahora sí está azul.', dur: 4500 },
 
-    { focus: 'ph', ph: () => ssMy3({ busy: true }),
-      t: 'Espera sin cerrar SideStore', s: 'Arriba aparece una barra de progreso. Puede tardar uno o dos minutos.',
-      n: 'No cierres SideStore ni apagues el Wi-Fi.', dur: 6500 },
+    { focus: 'pc', cable: true, pc: () => sideloadly({ ipa: true, email: EMAIL, progress: true, status: 'Iniciando sesión…', dlg: slDlg('Escribe la contraseña de tu cuenta de Apple', '••••••••••') }), tap: 'dlgok',
+      t: 'Escribe tu contraseña de Apple', s: 'Y haz clic en «OK».', n: 'El texto exacto de la ventana puede variar.', dur: 6000 },
 
-    { focus: 'ph', ph: () => ssMy3({ withAm: true }),
-      t: '¡AMUNP aparece en My Apps!', s: 'Junto a SideStore, también con su contador de días.', dur: 5500 },
+    { focus: 'ph', cable: true, pc: () => sideloadly({ ipa: true, email: EMAIL, progress: true, status: 'Iniciando sesión…' }), ph: () => codeAlert('482 913'),
+      t: 'Mira el código en tu iPhone', s: 'Apple puede enviar un código de 6 números.',
+      n: 'Si antes sale un aviso para permitir el inicio de sesión, toca «Permitir».', dur: 6000 },
 
-    { focus: 'ph', ph: () => homeAm(), tap: 'amicon',
-      t: 'Abre AMUNP', s: 'Su icono ya está en la pantalla de inicio. ¡Listo!', dur: 5500 },
+    { focus: 'pc', cable: true, pc: () => sideloadly({ ipa: true, email: EMAIL, progress: true, status: 'Iniciando sesión…', dlg: slDlg('Escribe el código de verificación', '482913') }), tap: 'dlgok',
+      t: 'Escribe el código en Sideloadly', s: 'Sin espacios, y haz clic en «OK».', dur: 5500 },
 
-    { full: card(`<div class="k">SI ALGO FALLA</div><h2>Prueba esto, en orden</h2>
-        <ol class="tips"><li>Wi-Fi encendido y LocalDevVPN en «Conectado».</li>
-        <li>Desactiva los bloqueadores de anuncios o de DNS.</li>
-        <li>Cierra SideStore y LocalDevVPN, ábrelos y vuelve a intentar.</li>
-        <li>Con la PC, en iloader: «Administrar archivo de emparejamiento» → «Colocar» junto a SideStore.</li></ol>
-        <p style="margin-top:12px">¿Sigue sin funcionar? Escríbenos a <b>@amunp.lr</b>.</p>`),
-      t: 'Si algo falla', s: 'Sigue estos pasos en orden.', dur: 9000 },
+    { focus: 'pc', cable: true, pc: () => sideloadly({ ipa: true, email: EMAIL, progress: true, status: 'Firmando e instalando la app…' }),
+      t: 'Espera sin desconectar', s: 'Abajo verás el progreso. Puede tardar unos minutos.', dur: 6000 },
+
+    { focus: 'both', cable: true, pc: () => sideloadly({ ipa: true, email: EMAIL, done: true }), ph: () => homeScreen({ am: true }),
+      t: 'Cuando diga «Done», ya está', s: 'El icono dorado de AMUNP aparece en tu iPhone, con un punto azul porque es nueva.', dur: 6500 },
+
+    { focus: 'ph', ph: () => sGeneral(), tap: 'mgmt',
+      t: 'En el iPhone: Configuración → General', s: 'Baja y toca «Admón. de dispositivos y VPN».',
+      n: 'En algunos iPhone se llama «VPN y gestión de dispositivos».', dur: 6500 },
+
+    { focus: 'ph', ph: () => sMgmt(), tap: 'dev',
+      t: 'Toca tu correo', s: 'Aparece en «App del desarrollador».', dur: 4500 },
+
+    { focus: 'ph', ph: () => sDev(), tap: 'trust',
+      t: 'Toca «Confiar en…»', s: 'Es el texto azul con tu correo.', dur: 4500 },
+
+    { focus: 'ph', ph: () => sDev(iosAlert(`¿Confiar en “${DEVNAME}” en este iPhone?`, 'El iPhone se reiniciará para terminar.', 'Cancelar', 'Permitir y reiniciar', true, true)), tap: 'alert',
+      t: 'Toca «Permitir y reiniciar»', s: 'Luego escribe el código de tu iPhone. Solo se hace la primera vez.', n: 'Si tu iPhone solo dice «Confiar», toca «Confiar».', dur: 6000 },
+
+    { focus: 'ph', ph: () => `<div class="boot"></div>`,
+      t: 'El iPhone se reinicia', s: 'Espera a que encienda y desbloquéalo.', dur: 3500 },
+
+    { focus: 'ph', ph: () => homeScreen({ am: true }), tap: 'amicon',
+      t: 'Abre AMUNP', s: 'Toca el icono dorado. ¡Listo!',
+      n: 'Si te dice que necesita el Modo de desarrollador, actívalo como en el video 2.', dur: 6000 },
+
+    { full: card(`<div class="k">SI ALGO FALLA</div><h2>Prueba esto</h2>
+        <ul><li><b>«Start» gris:</b> falta cargar Amunp.ipa en el cuadro «IPA».</li>
+        <li><b>No sale el iPhone:</b> desbloquéalo, toca «Confiar» y prueba otro cable o puerto USB.</li>
+        <li><b>Error al iniciar sesión:</b> revisa que el correo termine en .com. No lo intentes muchas veces seguidas: Apple bloquea por unas horas.</li>
+        <li><b>AMUNP no abre:</b> revisa «Confiar» y el Modo de desarrollador.</li></ul>
+        <p style="margin-top:12px">¿Sigue sin funcionar? Escríbenos a <b>@amunp.lr</b> con una captura del error.</p>`),
+      t: 'Si algo falla', s: 'Revisa estos puntos.', dur: 10000 },
 
     { full: card(`<div class="k">FIN DEL VIDEO 3</div><h2>¡AMUNP instalada!</h2>
-        <p>Cada 7 días hay que renovarla. Es muy corto:</p>
-        <p style="margin-top:10px">Mira el <b>video 4</b>: renovar cada semana.</p>`),
-      t: 'Terminaste el video 3', s: 'Renueva antes de que llegue a 0 días.', dur: 7000 }
+        <p>Con una cuenta de Apple gratis, AMUNP funciona <b>7 días</b>. Mira el <b>video 4</b> para renovarla.</p>`),
+      t: 'Terminaste el video 3', s: 'Ya puedes desconectar el cable.', dur: 7000 }
   ];
+
+  /* PC en pantallas angostas: escala exacta según el ancho del monitor */
+  function fitPc() {
+    const m = document.querySelector('.monitor');
+    if (!m || !m.clientWidth) return;
+    const cs = getComputedStyle(m);
+    const inner = m.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    document.documentElement.style.setProperty('--pck', String(Math.min(1, inner / 640)));
+  }
+  window.addEventListener('resize', fitPc);
 
   /* ---------- Motor ---------- */
   const $ = (id) => document.getElementById(id);
@@ -606,6 +550,7 @@
     $('dev-pc').classList.toggle('dim', sc.focus === 'ph');
     $('dev-ph').classList.toggle('dim', sc.focus === 'pc');
     stage.classList.toggle('cabled', !!sc.cable);
+    fitPc();
     $('num').textContent = `Paso ${i + 1}`;
     $('cap-t').textContent = sc.t;
     $('cap-s').textContent = sc.s || '';

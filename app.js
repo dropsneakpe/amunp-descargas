@@ -82,13 +82,14 @@
     },
     ios: {
       label: 'iPhone',
-      tip: 'Aviso: algunas personas están recibiendo un error al iniciar sesión en SideStore. Antes de empezar, escríbenos a @amunp.lr. La cuenta gratuita de Apple permite 3 apps a la vez (SideStore ocupa 1).',
+      tip: 'Probado en un iPhone 14 con iOS 26. Con cuenta de Apple gratis, AMUNP funciona 7 días: renuévala con la misma computadora (paso 6). Si algo falla, escríbenos a @amunp.lr con una captura del error.',
       steps: [
-        { title: 'Instala SideStore desde una PC (solo la 1.ª vez)', desc: 'En el iPhone (con código de bloqueo) baja LocalDevVPN del App Store. En la PC instala iTunes (de apple.com) e iloader (iloader.app). Conecta el cable, toca «Confiar», inicia sesión con tu Apple ID, elige tu iPhone y «SideStore (Estable)».' },
-        { title: 'Da permisos en el iPhone (solo la 1.ª vez)', desc: 'Configuración → General → Admón. de dispositivos y VPN → tu correo → Confiar → «Permitir y reiniciar». Luego Privacidad y seguridad → Modo de desarrollador. Al final conecta LocalDevVPN, inicia sesión en SideStore y en My Apps toca «7 DAYS».' },
-        { title: 'Guarda Amunp.ipa en Archivos', desc: 'Descarga el archivo en Safari y guárdalo en la app Archivos.' },
-        { title: 'Instala AMUNP desde SideStore (sin PC)', desc: 'Con Wi-Fi y LocalDevVPN conectada, abre SideStore → My Apps → «+» y elige Amunp.ipa.' },
-        { title: 'Renueva cada 4–6 días', desc: 'Antes de que pasen 7 días, con Wi-Fi y LocalDevVPN conectada, abre SideStore → My Apps → «Refresh All».' }
+        { title: 'Prepara la computadora (solo la 1.ª vez)', desc: 'Necesitas Windows 10 u 11. Si tienes iTunes o iCloud de Microsoft Store, desinstálalos (Configuración → Aplicaciones → Aplicaciones instaladas). Instala iTunes (apple.com/itunes/download/win64) e iCloud con los enlaces del video 1, instala Sideloadly desde sideloadly.io y reinicia la PC.' },
+        { title: 'Descarga AMUNP en la computadora', desc: 'Con el botón «Descargar instalador» de esta pestaña, abierto en la PC (no en el iPhone). Queda Amunp.ipa en la carpeta Descargas.' },
+        { title: 'Conecta el iPhone (solo la 1.ª vez)', desc: 'Con el cable y desbloqueado, toca «Confiar» y escribe tu código. Luego en el iPhone: Configuración → Privacidad y seguridad → Modo de desarrollador → actívalo, toca «Reiniciar» y al encender «Activar». Si la opción no aparece, sigue: saldrá después de instalar.' },
+        { title: 'Instala AMUNP con Sideloadly', desc: 'Abre Sideloadly: en «iDevice» debe salir tu iPhone. Haz clic en el cuadro «IPA» y elige Amunp.ipa (si no lo cargas, «Start» queda gris). Escribe tu correo de Apple (revisa que termine en .com), pulsa «Start», escribe tu contraseña y el código que llega al iPhone. Espera a que diga «Done».' },
+        { title: 'Confía en la app y ábrela', desc: 'En el iPhone: Configuración → General → Admón. de dispositivos y VPN (o «VPN y gestión de dispositivos») → tu correo → Confiar. Después abre AMUNP (icono dorado).' },
+        { title: 'Renueva cada semana', desc: 'Antes de que pasen 7 días, conecta el iPhone a la misma PC y repite el paso 4: cargar Amunp.ipa, «Start» y esperar «Done».' }
       ]
     }
   };
@@ -376,10 +377,10 @@
 
   /* ==================== VIDEOS DE IPHONE (4 PARTES) ==================== */
   const IV_TITLES = {
-    1: 'Video 1 de 4: preparar el iPhone con la PC',
-    2: 'Video 2 de 4: dar permisos y abrir SideStore',
-    3: 'Video 3 de 4: instalar AMUNP',
-    4: 'Video 4 de 4: renovar cada semana'
+    1: 'Video 1 de 4: preparar la computadora',
+    2: 'Video 2 de 4: conectar el iPhone',
+    3: 'Video 3 de 4: instalar AMUNP con Sideloadly',
+    4: 'Video 4 de 4: renovar cada 7 días'
   };
   const ivFrame = document.getElementById('iv-frame');
   let ivObserver = null;
@@ -394,7 +395,7 @@
 
   function showIosVideo(n) {
     if (!ivFrame || !IV_TITLES[n]) return;
-    const url = `video-iphone-${n}.html?v=2`;
+    const url = `video-iphone-${n}.html?v=3`;
     if (!ivFrame.getAttribute('src') || !ivFrame.getAttribute('src').endsWith(url)) ivFrame.src = url;
     ivFrame.title = IV_TITLES[n];
     const open = document.getElementById('iv-open');
@@ -462,8 +463,7 @@
         requestAnimationFrame(fitIvFrame);
       }
     }
-    // En iPhone los videos reemplazan la lista de pasos; el aviso se queda.
-    document.querySelector('.guide-card')?.classList.toggle('is-ios', activePlatform === 'ios');
+    // v2.2.2: en iPhone se ven los videos y también la lista de pasos (camino Sideloadly).
 
     const fVer = document.getElementById('footer-version');
     if (fVer) fVer.textContent = data.version;
